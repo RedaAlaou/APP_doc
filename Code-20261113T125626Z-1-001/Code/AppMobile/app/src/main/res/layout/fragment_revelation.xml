@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment révélation — fond sombre, même style que phase questions et vote -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#0d0d1a"
+    android:padding="32dp">
+
+    <!-- Icône résultat : ✓ vert ou ✗ rouge -->
+    <TextView
+        android:id="@+id/tv_icone_resultat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="✓"
+        android:textSize="80sp"
+        android:textColor="#2ECC71"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Titre BON CHOIX / MAUVAIS VOTE -->
+    <TextView
+        android:id="@+id/tv_titre_revelation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BON CHOIX !"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#F4A622"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Rôle de l'éliminé -->
+    <TextView
+        android:id="@+id/tv_role"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.4"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Message explicatif -->
+    <TextView
+        android:id="@+id/tv_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="#AAAAAA"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.5"
+        android:layout_marginBottom="48dp"/>
+
+    <!-- Espace flexible pour pousser le bouton en bas -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Bouton continuer orange arrondi -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_continuer"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Continuer"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="#1a1a2e"
+        app:backgroundTint="#F4A622"
+        app:cornerRadius="30dp"
+        android:layout_marginBottom="24dp"/>
+
+</LinearLayout>

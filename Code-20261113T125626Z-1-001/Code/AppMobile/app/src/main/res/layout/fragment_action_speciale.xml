@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment action spéciale — devinette du Doc Mystère -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0d0d1a">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Logo DocMystère centré -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_logo_docmystere"
+            android:background="@drawable/bg_circle_noir"
+            android:contentDescription="Logo"
+            android:layout_marginBottom="32dp"
+            android:layout_marginTop="32dp"/>
+
+        <!-- Titre devinette en orange/doré -->
+        <TextView
+            android:id="@+id/tv_titre_devinette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dernière chance !"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#F4A622"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ===== ZONE SAISIE (visible au départ) ===== -->
+        <LinearLayout
+            android:id="@+id/layout_saisie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Champ saisie diagnostic -->
+            <EditText
+                android:id="@+id/et_reponse"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:hint="Tapez le diagnostic..."
+                android:textColorHint="#666666"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:gravity="start|center_vertical"
+                android:background="@drawable/bg_edittext_sombre"
+                android:padding="16dp"
+                android:inputType="text"
+                android:imeOptions="actionDone"
+                android:maxLines="1"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Bouton valider -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_aller"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Valider"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="#1a1a2e"
+                app:backgroundTint="#F4A622"
+                app:cornerRadius="30dp"/>
+
+        </LinearLayout>
+
+        <!-- ===== ZONE RÉSULTAT (cachée au départ) ===== -->
+        <LinearLayout
+            android:id="@+id/layout_resultat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:visibility="gone">
+
+            <!-- Icône résultat ✓ ou ✗ — taille réduite -->
+            <TextView
+                android:id="@+id/tv_icone_resultat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓"
+                android:textSize="48sp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Titre résultat -->
+            <TextView
+                android:id="@+id/tv_resultat_titre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#F4A622"
+                android:gravity="center"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Bonne réponse -->
+            <TextView
+                android:id="@+id/tv_bonne_reponse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:textColor="#DDDDDD"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.4"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Gagnants si fin de partie -->
+            <TextView
+                android:id="@+id/tv_gagnants"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:textColor="#F4A622"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/bg_role_card"
+                android:padding="16dp"
+                android:lineSpacingMultiplier="1.5"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Bouton continuer -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_continuer_resultat"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Continuer"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="#1a1a2e"
+                app:backgroundTint="#F4A622"
+                app:cornerRadius="30dp"
+                android:layout_marginTop="24dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

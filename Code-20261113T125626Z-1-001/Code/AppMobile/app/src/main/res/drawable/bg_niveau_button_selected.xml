@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouton niveau sélectionné — plus foncé -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#27B589"/>
+    <corners android:radius="12dp"/>
+    <stroke android:width="3dp" android:color="#FFFFFF"/>
+</shape>

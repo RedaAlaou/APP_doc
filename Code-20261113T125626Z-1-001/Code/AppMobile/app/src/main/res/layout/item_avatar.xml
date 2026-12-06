@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item avatar avec cercle de sélection autour -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:padding="6dp"
+    android:gravity="center">
+
+    <!-- Cercle de sélection EN DESSOUS de l'avatar (plus grand) -->
+    <View
+        android:id="@+id/v_selection"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_avatar_border_selected"
+        android:visibility="gone"/>
+
+    <!-- Avatar circulaire -->
+    <ImageView
+        android:id="@+id/iv_avatar"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_gravity="center"
+        android:src="@mipmap/ic_launcher"
+        android:background="@drawable/bg_avatar_circle"
+        android:scaleType="centerCrop"/>
+
+</FrameLayout>

@@ -1,0 +1,12 @@
+# Archives de sauvegarde (trop lourdes pour GitHub, limite 100 Mo)
+*.rar
+*.zip
+
+# Sorties de build Android / Gradle
+.gradle/
+**/AppMobile/build/
+**/AppMobile/app/build/
+**/AppMobile/.gradle/
+local.properties
+local.properties.bak
+hs_err_pid*.log

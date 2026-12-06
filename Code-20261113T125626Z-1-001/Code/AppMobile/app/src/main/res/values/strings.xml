@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocMystère</string>
+
+    <!-- ===== URL API ===== -->
+    <!--
+        Émulateur Android Studio → 10.0.2.2
+        Téléphone réel (même WiFi) → IP de ton PC ex: 192.168.1.X
+        Production → https://docmystere.railway.app/
+    -->
+    <string name="base_url">http://localhost:8081/docmystere-backoffice/cmg</string>
+
+    <!-- ===== ACCUEIL ===== -->
+    <string name="btn_mystere">Mystère Diagnostique</string>
+    <string name="btn_solo">Diagnostic en solo</string>
+    <string name="btn_defi">Défi Tournant</string>
+
+    <!-- ===== CONFIGURATION ===== -->
+    <string name="titre_choix_mode">Choix du mode de jeu</string>
+    <string name="titre_branches">Branches de Médecine</string>
+    <string name="titre_specialites">Choisissez une spécialité</string>
+    <string name="titre_joueurs">Ajouter un participant</string>
+    <string name="btn_ajouter">Ajouter</string>
+    <string name="btn_commencer">Commence</string>
+    <string name="btn_suivant">Suivant</string>
+    <string name="btn_annuler">Annuler</string>
+
+    <!-- ===== JEU ===== -->
+    <string name="titre_attribution">Voici votre rôle pour cette partie.</string>
+    <string name="btn_voir_role">Voir mon rôle</string>
+    <string name="btn_pret">Prêt</string>
+    <string name="titre_phase_questions">Phase de Questions</string>
+    <string name="titre_questions_bonus">Questions Bonus</string>
+    <string name="pose_question_a">pose une question à</string>
+    <string name="titre_vote">Phase de Vote</string>
+    <string name="sous_titre_vote">Votez pour trouver le Mystère</string>
+    <string name="bon_choix">BON CHOIX...</string>
+    <string name="mauvais_choix">MAUVAIS CHOIX...</string>
+    <string name="titre_devinette">devinez le diagnostic...</string>
+    <string name="titre_classement">Classement</string>
+    <string name="btn_nouvelle_partie">Nouvelle Partie</string>
+    <string name="btn_retour_accueil">Retour à l\'accueil</string>
+
+    <!-- ===== ROLES ===== -->
+    <string name="role_medecin">Médecin</string>
+    <string name="role_mystere">Doc Mystère</string>
+    <string name="role_mauvais_doc">Mauvais Docteur</string>
+
+    <!-- QCM — progression et timer -->
+    <string name="qcm_progression">%1$d / %2$d</string>
+    <string name="qcm_timer">%ds</string>
+
+    <!-- QCM — avertissements nombre de réponses -->
+    <string name="qcm_zero_reponse">⚠️ Attention : il peut n\'y avoir aucune bonne réponse !</string>
+    <string name="qcm_nb_reponses">ℹ️ %d réponses correctes à sélectionner</string>
+
+    <!-- QCM — messages de feedback -->
+    <string name="qcm_feedback_manquees">⚡ %1$d/%2$d bonne(s) réponse(s) — %3$d manquée(s), affichée(s) en orange.</string>
+    <string name="qcm_feedback_mauvaises">❌ %1$d bonne(s) sur %2$d — et %3$d mauvais(es) choix.</string>
+    <string name="qcm_progression_defaut">1 / 10</string>
+    <string name="qcm_timer_defaut">20s</string>
+    <string name="qcm_image_description">Image illustrative de la question</string>
+
+
+    <string name="qcm_suivant">Suivant</string>
+    <string name="qcm_continuer">Continuer</string>
+    <string name="qcm_aucune_reponse">Aucune des réponses proposées</string>
+    <string name="qcm_feedback_correct">✅ Bonne réponse !</string>
+    <string name="qcm_feedback_incorrect">❌ Mauvaise réponse. La bonne réponse est indiquée en vert.</string>
+    <string name="qcm_feedback_zero_correct">✅ Exact ! Aucune des réponses proposées n\'était correcte.</string>
+    <string name="qcm_feedback_zero_incorrect">❌ Erreur ! Aucune des réponses n\'était correcte. La bonne réponse était : aucune.</string>
+    <string name="qcm_feedback_toutes_trouvees">✅ Parfait ! Tu as coché toutes les bonnes réponses.</string>
+    <string name="qcm_feedback_partiel">⚠️ Pas tout à fait — tu as trouvé %1$d réponse(s) sur %2$d. Les réponses manquées sont surlignées en orange.</string>
+    <string name="qcm_feedback_avec_erreurs">❌ Tu as trouvé %1$d réponse(s) sur %2$d, mais tu as aussi coché %3$d mauvaise(s) réponse(s) indiquée(s) en rouge.</string>
+
+
+    <string name="regles_titre_page">Règles du jeu</string>
+    <string name="regles_audio_btn">🔊 Audio</string>
+    <string name="regles_audio_dialog_titre">Choisir la langue de lecture</string>
+    <string name="regles_audio_fr">🇫🇷  Français</string>
+    <string name="regles_audio_en">🇬🇧  English</string>
+    <string name="regles_titre_mode">🕵️ Mode Mystère Diagnostique</string>
+    <string name="regles_sous_titre">Un médecin se cache parmi vous. Saurez-vous le démasquer ?</string>
+    <string name="regles_section_objectif">🎯  Objectif</string>
+    <string name="regles_texte_objectif">Les Médecins doivent identifier le diagnostic caché en posant des questions cliniques. Le Doc Mystère doit répondre sans se trahir. Le Mauvais Docteur possède un faux diagnostic et tente d\'induire les autres en erreur.</string>
+    <string name="regles_section_roles">👥  Les rôles</string>
+    <string name="regles_role_medecin">Médecin</string>
+    <string name="regles_role_medecin_desc">Ne connaît pas le diagnostic. Pose des questions cliniques et vote pour identifier le Doc Mystère.</string>
+    <string name="regles_role_doc_mystere">Doc Mystère</string>
+    <string name="regles_role_doc_mystere_desc">Connaît le vrai diagnostic. Doit répondre aux questions sans révéler son identité ni le diagnostic.</string>
+    <string name="regles_role_mauvais_doc">Mauvais Docteur</string>
+    <string name="regles_role_mauvais_doc_desc">Connaît un faux diagnostic. Tente de faire éliminer un Médecin innocent à sa place.</string>
+    <string name="regles_section_deroulement">📋  Déroulement</string>
+    <string name="regles_section_questions">💬  Règles des questions</string>
+    <string name="regles_texte_questions">✅  Les questions doivent être d\'ordre médical ou clinique.\n✅  Chaque joueur répond selon sa carte (vraie ou fausse).\n✅  On ne peut pas poser deux fois la même question.\n❌  Interdit de demander directement : « Es-tu le Doc Mystère ? »\n❌  Interdit de montrer sa carte ou de révéler son rôle.</string>
+    <string name="regles_section_victoire">🏆  Conditions de victoire</string>
+    <string name="regles_victoire_medecins">Les Médecins gagnent si…</string>
+    <string name="regles_victoire_medecins_desc">Le joueur éliminé au vote final est bien le Doc Mystère.</string>
+    <string name="regles_victoire_doc">Le Doc Mystère gagne si…</string>
+    <string name="regles_victoire_doc_desc">Il n\'est pas éliminé au vote final, ou si les Médecins éliminent un autre joueur à sa place.</string>
+    <string name="regles_victoire_mauvais">Le Mauvais Docteur gagne si…</string>
+    <string name="regles_victoire_mauvais_desc">Les Médecins l\'éliminent en pensant qu\'il est le Doc Mystère, protégeant ainsi le vrai imposteur.</string>
+    <string name="regles_section_scores">⭐  Système de points</string>
+    <string name="regles_texte_scores">🩺  Médecin vote l\'imposteur ou le Mauvais Docteur : +5 pts\n🩺  Médecin vote un autre bon Médecin : 0 pt\n🕵️  Doc Mystère survit un tour sans être éliminé : +5 pts\n❌  Mauvais Docteur survit un tour sans être éliminé : +5 pts</string>
+    <string name="regles_btn_commencer">Commencer la partie </string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+</resources>

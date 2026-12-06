@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment phase de vote -->
+<!-- Même couleurs que la phase de questions -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0d0d1a"
+    android:padding="24dp">
+
+    <!-- Header : titre + logo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <!-- Titre en orange/doré -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Phase de Vote"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#F4A622"/>
+
+        <!-- Logo DocMystère -->
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_logo_docmystere"
+            android:background="@drawable/bg_circle_noir"
+            android:padding="2dp"
+            android:contentDescription="Logo"/>
+
+    </LinearLayout>
+
+    <!-- Progression votes -->
+    <TextView
+        android:id="@+id/tv_progression"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1 / 5"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#AAAAAA"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Card avec votant + grille -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#1a1a2e"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Avatar + Nom du votant -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="15dp">
+
+                <!-- Avatar votant -->
+                <!-- Avatar du voteur chargé dynamiquement -->
+                <ImageView
+                    android:id="@+id/iv_avatar_votant"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_logo_docmystere"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Avatar votant"/>
+                <!-- Nom votant en orange -->
+                <TextView
+                    android:id="@+id/tv_votant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Joueur"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#F4A622"
+                    android:layout_marginStart="10dp"/>
+
+            </LinearLayout>
+
+            <!-- Sous-titre -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Votez pour trouver le Mystère"
+                android:textSize="18sp"
+                android:textColor="#AAAAAA"
+                android:layout_marginBottom="20dp"
+                android:layout_gravity="center_horizontal"/>
+
+            <!-- Grille joueurs -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_joueurs_vote"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Bouton Voter -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_voter"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Voter"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#E74C3C"
+        app:cornerRadius="30dp"
+        android:layout_marginTop="16dp"
+        android:enabled="false"/>
+
+</LinearLayout>

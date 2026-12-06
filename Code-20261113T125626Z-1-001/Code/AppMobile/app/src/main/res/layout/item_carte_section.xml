@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Section carte pathologie — icône + titre bold + contenu bold -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="16dp">
+
+    <!-- Ligne titre avec icône -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <!-- Icône SVG -->
+        <ImageView
+            android:id="@+id/iv_section_icone"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- Titre en bold orange -->
+        <TextView
+            android:id="@+id/tv_section_titre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="#F4A622"
+            android:textAllCaps="true"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- Séparateur doré -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F4A622"
+        android:alpha="0.3"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Contenu en bold -->
+    <TextView
+        android:id="@+id/tv_section_contenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#DDDDDD"
+        android:lineSpacingMultiplier="1.5"/>
+
+</LinearLayout>

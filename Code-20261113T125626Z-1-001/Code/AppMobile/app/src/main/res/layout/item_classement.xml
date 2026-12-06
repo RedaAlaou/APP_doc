@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item classement — avatar + nom + score total (rôle caché) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="16dp"
+    android:layout_marginHorizontal="16dp"
+    android:background="@drawable/bg_ligne_classement">
+
+    <!-- Avatar circulaire du joueur -->
+    <ImageView
+        android:id="@+id/iv_classement_avatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@mipmap/ic_launcher"
+        android:background="@drawable/bg_avatar_circle"
+        android:scaleType="centerCrop"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- Numéro + Nom du joueur -->
+    <TextView
+        android:id="@+id/tv_classement_nom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="joueur"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"/>
+
+    <!-- Rôle du joueur — caché dans le classement -->
+    <TextView
+        android:id="@+id/tv_classement_points"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Médecin"
+        android:textSize="14sp"
+        android:textColor="#F4A622"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone"/>
+
+    <!-- Score total en grand -->
+    <TextView
+        android:id="@+id/tv_classement_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="50 pts"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#F4A622"/>
+
+</LinearLayout>

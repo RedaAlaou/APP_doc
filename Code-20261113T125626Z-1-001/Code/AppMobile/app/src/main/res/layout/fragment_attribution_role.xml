@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment attribution des rôles -->
+<!-- État 1 : fond sombre + détective (avant voir rôle) -->
+<!-- État 2 : fond clair + contenu rôle (après voir rôle) -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ============================================ -->
+    <!-- ÉTAT 1 : Écran sombre avec détective         -->
+    <!-- Visible par défaut, caché après voir rôle    -->
+    <!-- ============================================ -->
+    <FrameLayout
+        android:id="@+id/layout_avant_role"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <!-- Image détective plein écran en fond -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_detective"
+            android:scaleType="fitXY"
+            android:contentDescription="Détective DocMystère"/>
+
+        <!-- Overlay sombre par dessus l'image -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#88000000">
+
+            <!-- Zone haute : nom + texte -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingTop="48dp"
+                android:paddingHorizontal="24dp">
+
+                <!-- Progression (cachée) -->
+                <TextView
+                    android:id="@+id/tv_progression"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 / 5"
+                    android:textSize="14sp"
+                    android:textColor="#AAAAAA"
+                    android:visibility="gone"/>
+
+                <!-- Nom du joueur en blanc très grand -->
+                <TextView
+                    android:id="@+id/tv_nom_joueur"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bonjour !"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:layout_marginBottom="4dp"/>
+
+                <!-- Texte fixe en orange/doré -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Voici le Mystère"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="#F4A622"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+
+            <!-- Espace flexible -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+            <!-- Bouton voir le rôle en bas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_voir_role"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Voir mon rôle"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    app:backgroundTint="#F4A622"
+                    app:cornerRadius="30dp"/>
+
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ============================================ -->
+    <!-- ÉTAT 2 : Écran clair avec contenu du rôle   -->
+    <!-- Caché par défaut, visible après voir rôle   -->
+    <!-- ============================================ -->
+    <ScrollView
+        android:id="@+id/layout_apres_role"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5F0E0"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Titre diagnostic + logo sur la même ligne -->
+            <!-- Caché pour Doc Mystère via id layout_titre_carte -->
+            <LinearLayout
+                android:id="@+id/layout_titre_carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <!-- Nom de la pathologie -->
+                <TextView
+                    android:id="@+id/tv_carte_nom"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="#2d4a1e"/>
+
+                <!-- Logo en haut à droite -->
+                <ImageView
+                    android:id="@+id/iv_logo_carte"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:src="@drawable/ic_logo_docmystere"
+                    android:layout_marginStart="8dp"/>
+
+            </LinearLayout>
+
+            <!-- Card contenu carte médicale (Bon Docteur + Mauvais Doc) -->
+            <LinearLayout
+                android:id="@+id/layout_carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_carte_medicale"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone">
+
+                <!-- Catégorie avec point rouge -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="15dp">
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:background="@drawable/bg_dot_rouge"/>
+
+                    <TextView
+                        android:id="@+id/tv_carte_categorie"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#1B5E20"
+                        android:layout_marginStart="8dp"/>
+
+                </LinearLayout>
+
+                <!-- Appareil -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    android:layout_marginBottom="15dp">
+
+                    <TextView
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:text="🏥 "
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_carte_appareil"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="#555555"/>
+                </LinearLayout>
+
+                <!-- Localisation -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    android:layout_marginBottom="15dp">
+
+                    <TextView
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:text="📍 "
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_carte_localisation"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="#555555"/>
+                </LinearLayout>
+
+                <!-- Fonction -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    android:layout_marginBottom="15dp">
+
+                    <TextView
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:text="⚙️ "
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_carte_fonction"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="#555555"/>
+                </LinearLayout>
+
+                <!-- Signes cliniques -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    android:layout_marginBottom="15dp">
+
+                    <TextView
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:text="➕ "
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_carte_signes"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#555555"/>
+                </LinearLayout>
+
+                <!-- Bouton Avancé -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_avance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Avancé"
+                    android:textSize="13sp"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    app:backgroundTint="#1B5E20"
+                    app:cornerRadius="30dp"
+                    android:layout_gravity="end"/>
+
+            </LinearLayout>
+
+            <!-- ===== BON DOCTEUR — alerte verte foncée ===== -->
+            <LinearLayout
+                android:id="@+id/layout_bon_docteur"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_alerte_verte"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <!-- Icône -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✅"
+                    android:textSize="22sp"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- Titre -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Vous êtes Bon Docteur"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#1B5E20"
+                        android:layout_marginBottom="6dp"/>
+
+                    <!-- Description -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:text="Vous connaissez le vrai diagnostic. Donnez des indices justes sans révéler le mot mystère. Identifiez et éliminez le Doc Mystère avant qu'il ne devine !"
+                        android:textSize="14sp"
+                        android:textColor="#333333"
+                        android:lineSpacingMultiplier="1.4"/>
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== DOC MYSTÈRE ===== -->
+            <LinearLayout
+                android:id="@+id/layout_doc_mystere"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone">
+
+                <!-- Logo détective centré -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:src="@drawable/ic_logo_docmystere"/>
+
+                </LinearLayout>
+
+                <!-- Nom du joueur centré -->
+                <TextView
+                    android:id="@+id/tv_nom_mystere"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#1a1a1a"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- Sous-titre centré -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Voici votre rôle pour cette partie."
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#1a1a1a"
+                    android:gravity="center"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- Description rôle Doc Mystère -->
+                <TextView
+                    android:id="@+id/tv_description_role"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="#333333"
+                    android:textStyle="bold"
+                    android:lineSpacingMultiplier="1.5"/>
+
+            </LinearLayout>
+
+            <!-- ===== MAUVAIS DOCTEUR — alerte rouge ===== -->
+            <LinearLayout
+                android:id="@+id/layout_mauvais_doc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_alerte_rouge"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <!-- Icône alerte -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚠️"
+                    android:textSize="22sp"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- Titre alerte -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Attention: Mauvais Docteur"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#C0392B"
+                        android:layout_marginBottom="6dp"/>
+
+                    <!-- Description alerte -->
+                    <TextView
+                        android:id="@+id/tv_alerte_mauvais_doc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:text="Ce diagnostic est erroné (il est lié au vrai diagnostic). Vous devez comprendre le vrai diagnostic des médecins et bluffer pour ne pas être repéré !"
+                        android:textSize="14sp"
+                        android:textColor="#555555"
+                        android:lineSpacingMultiplier="1.4"/>
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Bouton Prêt -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_suivant"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Prêt"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#F4A622"
+                app:cornerRadius="30dp"
+                android:layout_marginTop="16dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

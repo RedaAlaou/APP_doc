@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== COULEURS PRINCIPALES (maquettes) ===== -->
+
+    <!-- Orange — boutons principaux, titres jeu -->
+    <color name="primary">#F4A622</color>
+
+    <!-- Teal — boutons secondaires, éléments positifs -->
+    <color name="secondary">#2ECC9A</color>
+
+    <!-- Rouge — alertes, Mauvais Docteur -->
+    <color name="danger">#E74C3C</color>
+
+    <!-- ===== FONDS SOMBRES (écrans de jeu) ===== -->
+    <color name="bg_dark">#0D0D1A</color>
+    <color name="bg_dark_card">#1E1E3A</color>
+    <color name="bg_dark_card2">#252550</color>
+
+    <!-- ===== FONDS CLAIRS (écrans config / carte pathologie) ===== -->
+    <color name="bg_light">#F5F0E0</color>
+    <color name="bg_light_card">#FFFFFF</color>
+
+    <!-- ===== TEXTES ===== -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0C0</color>
+    <color name="text_dark">#1A1A2E</color>
+    <color name="text_muted">#7070A0</color>
+
+    <!-- ===== COULEURS BRANCHES (grille maquettes) ===== -->
+    <color name="branche_teal">#2ECC9A</color>
+    <color name="branche_rouge">#E74C3C</color>
+    <color name="branche_bleu">#3498DB</color>
+    <color name="branche_vert">#27AE60</color>
+    <color name="branche_violet">#8E44AD</color>
+    <color name="branche_orange">#E67E22</color>
+
+    <!-- ===== COULEURS AVATARS (pastel maquettes) ===== -->
+    <color name="avatar_saumon">#F08080</color>
+    <color name="avatar_teal">#2ECC9A</color>
+    <color name="avatar_beige">#F5CBA7</color>
+    <color name="avatar_violet">#BB8FCE</color>
+    <color name="avatar_bleu">#85C1E9</color>
+    <color name="avatar_vert">#82E0AA</color>
+
+
+
+    <color name="black">#000000</color>
+    <color name="blanc">#FFFFFF</color>
+</resources>

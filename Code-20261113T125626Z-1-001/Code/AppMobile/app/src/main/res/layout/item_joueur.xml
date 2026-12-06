@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_joueur"
+    android:layout_width="match_parent"
+    android:layout_height="150dp"
+    android:layout_margin="0dp"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Avatar du joueur -->
+        <ImageView
+            android:id="@+id/iv_joueur_avatar"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:scaleType="centerCrop"/>
+
+        <!-- Nom du joueur en bas de la card -->
+        <TextView
+            android:id="@+id/tv_joueur_nom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="joueur"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:gravity="center"
+            android:paddingVertical="8dp"
+            android:background="#00000015"/>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

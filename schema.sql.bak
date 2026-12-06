@@ -1,0 +1,135 @@
+-- =============================================
+-- DocMystère — Script de création de la base
+-- =============================================
+
+CREATE DATABASE IF NOT EXISTS docmystere
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE docmystere;
+
+-- =============================================
+-- TABLE 1 : personne (admin + enseignants)
+-- =============================================
+CREATE TABLE IF NOT EXISTS personne (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    nom           VARCHAR(80)  NOT NULL,
+    prenom        VARCHAR(80)  NOT NULL,
+    email         VARCHAR(150) NOT NULL UNIQUE,
+    telephone     VARCHAR(20),
+    mot_de_passe  VARCHAR(255) NOT NULL,
+    role          ENUM('admin','enseignant') DEFAULT 'enseignant',
+    specialite    VARCHAR(80),
+    branche       VARCHAR(80),
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Admin par défaut (mot de passe : admin123)
+INSERT INTO personne (nom, prenom, email, telephone, mot_de_passe, role)
+VALUES (
+    'Admin', 'DocMystere',
+    'admin@docmystere.ma',
+    '0600000000',
+    '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',
+    'admin'
+);
+
+-- =============================================
+-- TABLE 2 : branche
+-- =============================================
+CREATE TABLE IF NOT EXISTS branche (
+    id    INT AUTO_INCREMENT PRIMARY KEY,
+    nom   VARCHAR(100) NOT NULL,
+    icone VARCHAR(100)
+);
+
+INSERT INTO branche (nom, icone) VALUES
+('Médecine interne',    'ic_medecine_interne'),
+('Chirurgie',           'ic_chirurgie'),
+('Pédiatrie',           'ic_pediatrie'),
+('Gynécologie',         'ic_gynecologie'),
+('Urgences',            'ic_urgences'),
+('Réanimation',         'ic_reanimation');
+
+-- =============================================
+-- TABLE 3 : specialite
+-- =============================================
+CREATE TABLE IF NOT EXISTS specialite (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    nom         VARCHAR(100) NOT NULL,
+    icone       VARCHAR(100),
+    description TEXT,
+    branche_id  INT NOT NULL,
+    FOREIGN KEY (branche_id) REFERENCES branche(id) ON DELETE CASCADE
+);
+
+INSERT INTO specialite (nom, icone, description, branche_id) VALUES
+('Gastro-entérologie',  'ic_gastro',       'Maladies digestives',          1),
+('Cardiologie',         'ic_cardio',       'Maladies du cœur',             1),
+('Pneumologie',         'ic_pneumo',       'Maladies respiratoires',       1),
+('Néphrologie',         'ic_nephro',       'Maladies du rein',             1),
+('Neurologie',          'ic_neuro',        'Maladies du système nerveux',  1),
+('ORL',                 'ic_orl',          'Oto-rhino-laryngologie',       1),
+('Chirurgie viscérale', 'ic_chir_visc',    'Chirurgie des organes',        2),
+('Chirurgie orthopédique','ic_chir_ortho', 'Chirurgie des os et muscles',  2),
+('Pédiatrie générale',  'ic_pedia',        'Médecine de l enfant',         3),
+('Gynécologie médicale','ic_gyneco',       'Santé féminine',               4);
+
+-- =============================================
+-- TABLE 4 : carte_medicale (enrichie)
+-- =============================================
+CREATE TABLE IF NOT EXISTS carte_medicale (
+    id                INT AUTO_INCREMENT PRIMARY KEY,
+    enseignant_id     INT          NOT NULL,
+    specialite_id     INT          NOT NULL,
+    nom               VARCHAR(150) NOT NULL,
+    categorie         VARCHAR(100),
+    appareil          VARCHAR(100),
+    localisation      VARCHAR(150),
+    fonction          TEXT,
+    contexte          TEXT,
+    definition        TEXT         NOT NULL,
+    signes_cliniques  TEXT         NOT NULL,
+    pieges            TEXT,
+    resume            TEXT,
+    date_creation     TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    date_modification TIMESTAMP    DEFAULT CURRENT_TIMESTAMP
+                      ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (enseignant_id) REFERENCES personne(id)    ON DELETE CASCADE,
+    FOREIGN KEY (specialite_id) REFERENCES specialite(id)  ON DELETE CASCADE
+);
+
+CREATE INDEX idx_specialite_id ON carte_medicale(specialite_id);
+CREATE INDEX idx_enseignant_id ON carte_medicale(enseignant_id);
+
+-- =============================================
+-- TABLE 5 : carte_differentiel
+-- =============================================
+CREATE TABLE IF NOT EXISTS carte_differentiel (
+    carte_id         INT NOT NULL,
+    differentiel_id  INT NOT NULL,
+    PRIMARY KEY (carte_id, differentiel_id),
+    FOREIGN KEY (carte_id)        REFERENCES carte_medicale(id) ON DELETE CASCADE,
+    FOREIGN KEY (differentiel_id) REFERENCES carte_medicale(id) ON DELETE CASCADE
+);
+
+-- =============================================
+-- TABLE 6 : question_qcm
+-- =============================================
+CREATE TABLE IF NOT EXISTS question_qcm (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    carte_id INT  NOT NULL,
+    enonce   TEXT NOT NULL,
+    FOREIGN KEY (carte_id) REFERENCES carte_medicale(id) ON DELETE CASCADE
+);
+
+-- =============================================
+-- TABLE 7 : choix_reponse
+-- =============================================
+CREATE TABLE IF NOT EXISTS choix_reponse (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    question_id   INT          NOT NULL,
+    texte         VARCHAR(300) NOT NULL,
+    bonne_reponse TINYINT(1)   DEFAULT 0,
+    FOREIGN KEY (question_id) REFERENCES question_qcm(id) ON DELETE CASCADE
+);

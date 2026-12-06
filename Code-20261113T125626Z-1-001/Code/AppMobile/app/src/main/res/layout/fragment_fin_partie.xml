@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment classement final — fond sombre, image détective en haut, liste scores -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/ic_fond_classement_bg">
+
+    <!-- Zone haute : titre + image détective -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="230dp">
+
+        <!-- Image détective en haut à droite -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/ic_classement_bg"
+            android:scaleType="fitXY"
+            android:contentDescription="Fond classement"/>
+        <!-- Titre Classement en orange/doré en bas à gauche -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Classement"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="#F4A622"
+
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="90dp"/>
+
+    </FrameLayout>
+
+    <!-- Résultat de la partie (ex: L'imposteur a gagné !) -->
+    <TextView
+        android:id="@+id/tv_resultat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        android:layout_marginHorizontal="24dp"/>
+
+    <!-- Bonne réponse (le vrai diagnostic) -->
+    <!--
+    <TextView
+        android:id="@+id/tv_bonne_reponse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="#2ECC9A"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone"/>
+        -->
+
+    <!-- Liste classement -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_classement"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp"
+        android:clipToPadding="false"/>
+
+    <!-- Bouton Nouvelle Partie style outline doré -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_nouvelle_partie"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Nouvelle Partie"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textColor="#F4A622"
+        app:backgroundTint="#1a1a2e"
+        app:strokeColor="#F4A622"
+        app:strokeWidth="2dp"
+        app:cornerRadius="30dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="24dp"/>
+
+</LinearLayout>
