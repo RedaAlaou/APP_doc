@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couronne du premier du classement -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="32dp" android:viewportWidth="40" android:viewportHeight="32">
+    <path android:fillColor="#F2B33D" android:strokeColor="#C98A16" android:strokeWidth="2" android:strokeLineJoin="round"
+        android:pathData="M4,10 L12,18 L20,4 L28,18 L36,10 L33,28 L7,28 Z"/>
+    <path android:fillColor="#EC6A5C" android:pathData="M17.5,21 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M2,10 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 M17.5,4 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 M33,10 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"/>
+</vector>

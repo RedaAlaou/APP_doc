@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne de battement de cœur (ECG) qui se dessine en continu -->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="300dp"
+            android:height="60dp"
+            android:viewportWidth="300"
+            android:viewportHeight="60">
+            <path
+                android:strokeColor="#1B7F7A"
+                android:strokeAlpha="0.18"
+                android:strokeWidth="4"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M4,30 L96,30 L106,30 L114,12 L124,48 L136,4 L148,56 L158,30 L196,30 L206,20 L216,30 L296,30"/>
+            <path
+                android:name="trace"
+                android:strokeColor="#EC6A5C"
+                android:strokeWidth="5"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:trimPathEnd="0"
+                android:pathData="M4,30 L96,30 L106,30 L114,12 L124,48 L136,4 L148,56 L158,30 L196,30 L206,20 L216,30 L296,30"/>
+        </vector>
+    </aapt:attr>
+    <target android:name="trace">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="2200" android:repeatCount="infinite">
+                    <propertyValuesHolder android:propertyName="trimPathEnd" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.55" android:value="1"/>
+                        <keyframe android:fraction="1" android:value="1"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:duration="2200" android:repeatCount="infinite">
+                    <propertyValuesHolder android:propertyName="trimPathStart" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.35" android:value="0"/>
+                        <keyframe android:fraction="0.95" android:value="1"/>
+                        <keyframe android:fraction="1" android:value="1"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

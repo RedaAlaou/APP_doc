@@ -1,80 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dialog d'ajout de joueur avec coins arrondis -->
+<!-- Ajout d'un participant : nom + choix de l'avatar -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    android:background="@drawable/bg_dm_sheet"
     android:orientation="vertical"
-    android:background="@drawable/bg_dialog_rounded"
-    android:padding="24dp">
+    android:padding="22dp">
 
-    <!-- Titre du dialog -->
     <TextView
+        style="@style/DM.Text.Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Ajouter un participant"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/secondary"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="16dp"/>
+        android:text="Nouveau joueur"
+        android:textSize="24sp"/>
 
-    <!-- Champ nom du participant -->
     <EditText
         android:id="@+id/et_nom_joueur"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:hint="Nom du participant"
-        android:textColorHint="#AAAAAA"
-        android:textColor="#333333"
-        android:textSize="15sp"
-        android:padding="12dp"
-        android:background="@drawable/bg_edittext_rounded"
-        android:layout_marginBottom="16dp"
-        android:inputType="textPersonName"/>
+        android:layout_height="58dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_dm_input"
+        android:fontFamily="sans-serif-medium"
+        android:hint="Prénom ou pseudo"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLength="18"
+        android:maxLines="1"
+        android:paddingHorizontal="18dp"
+        android:textColor="@color/dm_ink"
+        android:textColorHint="@color/dm_ink_faint"
+        android:textSize="18sp"/>
 
-    <!-- Label choix avatar -->
     <TextView
+        style="@style/DM.Text.Heading"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Choisir un avatar"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginTop="18dp"
+        android:text="Choisis ton avatar"
+        android:textSize="16sp"/>
 
-    <!-- Grille des avatars -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_avatars"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginBottom="20dp"/>
+        android:layout_height="300dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"/>
 
-    <!-- Boutons Annuler / Ajouter -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end">
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
 
-        <!-- Bouton annuler -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_annuler"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:text="Annuler"
-            android:textColor="#999999"
-            android:backgroundTint="#00000000"
-            android:layout_marginEnd="8dp"/>
+            style="@style/DM.Button.Outline"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="Annuler"/>
 
-        <!-- Bouton confirmer ajout -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_ajouter_confirm"
-            android:layout_width="120dp"
-            android:layout_height="44dp"
-            android:text="Ajouter"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="@color/secondary"/>
-
+            style="@style/DM.Button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:minHeight="56dp"
+            android:text="Ajouter"/>
     </LinearLayout>
 </LinearLayout>

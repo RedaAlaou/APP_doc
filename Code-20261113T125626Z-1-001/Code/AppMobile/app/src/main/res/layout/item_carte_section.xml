@@ -1,55 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Section carte pathologie — icône + titre bold + contenu bold -->
+<!-- Section de la carte : panneau beige, icône dans une pastille, titre, contenu -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_dm_panel"
     android:orientation="vertical"
-    android:layout_marginBottom="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="16dp">
 
-    <!-- Ligne titre avec icône -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="6dp">
+        android:orientation="horizontal">
 
-        <!-- Icône SVG -->
         <ImageView
             android:id="@+id/iv_section_icone"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginEnd="8dp"/>
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_dm_pastille"
+            android:padding="8dp"
+            android:importantForAccessibility="no"/>
 
-        <!-- Titre en bold orange -->
         <TextView
             android:id="@+id/tv_section_titre"
+            style="@style/DM.Text.Heading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="#F4A622"
-            android:textAllCaps="true"
-            android:textStyle="bold"/>
-
+            android:textSize="18sp"/>
     </LinearLayout>
 
-    <!-- Séparateur doré -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#F4A622"
-        android:alpha="0.3"
-        android:layout_marginBottom="8dp"/>
-
-    <!-- Contenu en bold -->
     <TextView
         android:id="@+id/tv_section_contenu"
+        style="@style/DM.Text.Body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        android:textColor="#DDDDDD"
-        android:lineSpacingMultiplier="1.5"/>
-
+        android:layout_marginTop="8dp"
+        android:textSize="15sp"/>
 </LinearLayout>

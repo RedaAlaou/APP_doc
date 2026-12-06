@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mode Mystère : deux masques de théâtre -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <group android:translateX="44" android:translateY="22" android:rotation="14" android:pivotX="30" android:pivotY="40">
+        <path android:fillColor="#EC6A5C" android:strokeColor="#24244A" android:strokeWidth="3"
+            android:pathData="M2,12 Q32,0 62,12 L62,36 Q62,74 32,78 Q2,74 2,36 Z"/>
+        <path android:fillColor="#24244A" android:pathData="M13,32 Q20,26 27,32 Q20,36 13,32 Z M37,32 Q44,26 51,32 Q44,36 37,32 Z"/>
+        <path android:strokeColor="#24244A" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M20,60 Q32,50 44,60"/>
+    </group>
+    <group android:translateX="10" android:translateY="22" android:rotation="-10" android:pivotX="30" android:pivotY="40">
+        <path android:fillColor="#1B7F7A" android:strokeColor="#24244A" android:strokeWidth="3"
+            android:pathData="M2,12 Q32,0 62,12 L62,36 Q62,74 32,78 Q2,74 2,36 Z"/>
+        <path android:fillColor="#FFFBF2" android:pathData="M12,30 Q19,24 26,30 Q19,35 12,30 Z M38,30 Q45,24 52,30 Q45,35 38,30 Z"/>
+        <path android:strokeColor="#FFFBF2" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M18,50 Q32,62 46,50"/>
+    </group>
+</vector>

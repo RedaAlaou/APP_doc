@@ -64,6 +64,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
+     * Vide toute la pile, revient à l'accueil, puis ouvre éventuellement
+     * un écran par-dessus (le retour arrière ramène alors à l'accueil).
+     */
+    public void retourAccueilPuis(@androidx.annotation.Nullable Fragment suivant) {
+        getSupportFragmentManager().popBackStackImmediate(
+                null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        replaceFragment(new AccueilFragment(), false);
+        if (suivant != null) replaceFragment(suivant, true);
+    }
+
+    /**
      * Accès depuis les Fragments pour naviguer.
      * Utilisation : ((MainActivity) requireActivity()).replaceFragment(...)
      */

@@ -60,7 +60,9 @@ public class PhaseQuestionsFragment extends Fragment {
                 .get(JeuViewModel.class);
 
         // Titre selon le type de phase
-        binding.tvTitre.setText(estBonus ? "Questions Bonus" : "Phase de Questions");
+        binding.tvTitre.setText(estBonus ? "Questions bonus" : "Phase de questions");
+        com.example.docmystere.ui.common.Anim.demarrerAvd(binding.ivEcg);
+        com.example.docmystere.ui.common.Anim.effetAppui(binding.btnSuivant);
 
         // Afficher la phase courante
         afficherPhaseCourante();
@@ -90,21 +92,22 @@ public class PhaseQuestionsFragment extends Fragment {
                 "Question " + phase.getNumeroQuestion() + " / " + phase.getTotalQuestions()
         );
 
-        // Afficher les avatars
-        if (phase.getPoseur().getAvatar() != null) {
-            int resId = requireContext().getResources().getIdentifier(
-                    phase.getPoseur().getAvatar().getImageRes(),
-                    "drawable", requireContext().getPackageName()
-            );
-            if (resId != 0) binding.ivAvatarPoseur.setImageResource(resId);
-        }
-        if (phase.getCible().getAvatar() != null) {
-            int resId = requireContext().getResources().getIdentifier(
-                    phase.getCible().getAvatar().getImageRes(),
-                    "drawable", requireContext().getPackageName()
-            );
-            if (resId != 0) binding.ivAvatarCible.setImageResource(resId);
-        }
+        // Avatars sur pastille pastel
+        com.example.docmystere.ui.common.Avatars.afficher(binding.ivAvatarPoseur, phase.getPoseur());
+        com.example.docmystere.ui.common.Avatars.afficher(binding.ivAvatarCible, phase.getCible());
+        binding.ivAvatarPoseur.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                com.example.docmystere.ui.common.Avatars.couleur(phase.getPoseur().getNom())));
+        binding.ivAvatarCible.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                com.example.docmystere.ui.common.Avatars.couleur(phase.getCible().getNom())));
+
+        binding.btnSuivant.setText(partie.hasNextPhase() ? "Question suivante" : "Passer au vote");
+
+        // Animation : la carte du duel « pop », la flèche glisse
+        com.example.docmystere.ui.common.Anim.popIn(binding.ivAvatarPoseur, 0);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.tvPoseur, 60);
+        com.example.docmystere.ui.common.Anim.popIn(binding.layoutFleche, 160);
+        com.example.docmystere.ui.common.Anim.popIn(binding.ivAvatarCible, 240);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.tvCible, 300);
     }
 
     @Override

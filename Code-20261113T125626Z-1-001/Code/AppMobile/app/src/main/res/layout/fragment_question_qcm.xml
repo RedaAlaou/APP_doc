@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0d0d1a"
+    android:background="@drawable/bg_dm_screen"
     android:padding="16dp">
 
     <LinearLayout
@@ -19,7 +19,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:src="@drawable/ic_logo_docmystere"
-            android:background="@drawable/bg_circle_noir"
+            android:background="@android:color/transparent"
             android:padding="2dp"
             android:contentDescription="@string/app_name"/>
 
@@ -31,7 +31,7 @@
             android:text="@string/qcm_progression_defaut"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#AAAAAA"
+            android:textColor="@color/dm_ink_soft"
             android:gravity="center"/>
 
         <TextView
@@ -41,7 +41,7 @@
             android:text="@string/qcm_timer_defaut"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#E74C3C"
+            android:textColor="@color/dm_coral"
             android:gravity="end"
             android:visibility="gone"/>
 
@@ -52,8 +52,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="6dp"
-        android:progressTint="#F4A622"
-        android:progressBackgroundTint="#2a2a4a"
+        android:progressTint="@color/dm_teal"
+        android:progressBackgroundTint="@color/dm_beige"
         android:max="100"
         android:progress="0"
         android:layout_marginBottom="10dp"/>
@@ -64,8 +64,8 @@
         android:layout_marginBottom="15dp"
         app:cardCornerRadius="30dp"
         app:cardElevation="0dp"
-        app:cardBackgroundColor="#1a1a2e"
-        app:strokeColor="#F4A622"
+        app:cardBackgroundColor="@color/dm_paper"
+        app:strokeColor="@color/dm_beige_dark"
         app:strokeWidth="1.5dp">
 
         <LinearLayout
@@ -115,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#F4A622"
+                android:textColor="@color/dm_teal"
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"/>
 
@@ -169,13 +169,13 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:text="@string/qcm_suivant"
-        android:textColor="#1a1a2e"
+        android:textColor="@color/blanc"
         android:textStyle="bold"
         android:textSize="16sp"
         android:textAllCaps="false"
         android:enabled="false"
         android:layout_marginTop="8dp"
-        app:backgroundTint="#F4A622"
+        app:backgroundTint="@color/dm_teal"
         app:cornerRadius="30dp"
         android:visibility="visible"/>
 

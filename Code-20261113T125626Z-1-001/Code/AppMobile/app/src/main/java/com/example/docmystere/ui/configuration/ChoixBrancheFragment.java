@@ -74,7 +74,7 @@ public class ChoixBrancheFragment extends Fragment {
             binding.rvBranches.setAdapter(adapter);
         });
 
-        //binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
+        binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
     }
 
     @Override

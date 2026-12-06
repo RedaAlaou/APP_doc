@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Décor de fond (SVG animé) : gélule, croix, virus, bactérie, cœur…
+    qui flottent doucement. À poser derrière le contenu avec une faible opacité.
+    Chaque élément : groupe extérieur = position, groupe intérieur nommé = animation.
+-->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="640dp"
+            android:viewportWidth="360"
+            android:viewportHeight="640">
+
+            <!-- Gélule -->
+            <group android:translateX="52" android:translateY="96" android:rotation="-30">
+                <group android:name="f1">
+                    <path android:fillColor="#EC6A5C" android:strokeColor="#24244A" android:strokeWidth="2.5"
+                        android:pathData="M-24,-10 L0,-10 L0,10 L-24,10 A10,10 0 0,1 -24,-10 Z"/>
+                    <path android:fillColor="#FFFBF2" android:strokeColor="#24244A" android:strokeWidth="2.5"
+                        android:pathData="M0,-10 L24,-10 A10,10 0 0,1 24,10 L0,10 Z"/>
+                </group>
+            </group>
+
+            <!-- Croix médicale -->
+            <group android:translateX="306" android:translateY="74">
+                <group android:name="f2">
+                    <path android:fillColor="#1B7F7A"
+                        android:pathData="M-7,-21 L7,-21 L7,-7 L21,-7 L21,7 L7,7 L7,21 L-7,21 L-7,7 L-21,7 L-21,-7 L-7,-7 Z"/>
+                </group>
+            </group>
+
+            <!-- Virus -->
+            <group android:translateX="318" android:translateY="318">
+                <group android:name="f3">
+                    <path android:strokeColor="#C24B3F" android:strokeWidth="3" android:strokeLineCap="round"
+                        android:pathData="M0,-16 L0,-25 M0,16 L0,25 M-16,0 L-25,0 M16,0 L25,0 M11,11 L18,18 M-11,-11 L-18,-18 M11,-11 L18,-18 M-11,11 L-18,18"/>
+                    <path android:fillColor="#F08A6B" android:strokeColor="#C24B3F" android:strokeWidth="2.5"
+                        android:pathData="M-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"/>
+                    <path android:fillColor="#C24B3F"
+                        android:pathData="M-7,-4 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M3,4 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+                </group>
+            </group>
+
+            <!-- Bactérie -->
+            <group android:translateX="44" android:translateY="372" android:rotation="-24">
+                <group android:name="f4">
+                    <path android:fillColor="#8E72D6" android:strokeColor="#3B2777" android:strokeWidth="2.5"
+                        android:pathData="M-18,-10 L18,-10 A10,10 0 0,1 18,10 L-18,10 A10,10 0 0,1 -18,-10 Z"/>
+                    <path android:strokeColor="#3B2777" android:strokeWidth="2.5" android:strokeLineCap="round"
+                        android:pathData="M28,0 Q36,-6 42,0"/>
+                    <path android:fillColor="#3B2777"
+                        android:pathData="M-10,-2 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 M4,2 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0"/>
+                </group>
+            </group>
+
+            <!-- Cœur -->
+            <group android:translateX="74" android:translateY="566" android:scaleX="1.6" android:scaleY="1.6">
+                <group android:name="f5" android:pivotX="0" android:pivotY="0">
+                    <path android:fillColor="#EC6A5C"
+                        android:pathData="M0,9 C-15,-1 -17,-14 -6,-16 C-2,-17 0,-13 0,-11 C0,-13 2,-17 6,-16 C17,-14 15,-1 0,9 Z"/>
+                </group>
+            </group>
+
+            <!-- Petite croix moutarde -->
+            <group android:translateX="292" android:translateY="548">
+                <group android:name="f6">
+                    <path android:fillColor="#F2B33D"
+                        android:pathData="M-5,-15 L5,-15 L5,-5 L15,-5 L15,5 L5,5 L5,15 L-5,15 L-5,5 L-15,5 L-15,-5 L-5,-5 Z"/>
+                </group>
+            </group>
+
+            <!-- Petite gélule bleue -->
+            <group android:translateX="196" android:translateY="616" android:rotation="20">
+                <group android:name="f7">
+                    <path android:fillColor="#6CC3E0" android:strokeColor="#24244A" android:strokeWidth="2"
+                        android:pathData="M-14,-6 L0,-6 L0,6 L-14,6 A6,6 0 0,1 -14,-6 Z"/>
+                    <path android:fillColor="#FFFBF2" android:strokeColor="#24244A" android:strokeWidth="2"
+                        android:pathData="M0,-6 L14,-6 A6,6 0 0,1 14,6 L0,6 Z"/>
+                </group>
+            </group>
+
+            <!-- Points -->
+            <path android:fillColor="#1B7F7A" android:fillAlpha="0.5"
+                android:pathData="M176,40 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M24,220 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M336,200 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M330,450 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M20,480 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="f1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="-8" android:valueTo="8"
+                android:duration="2400" android:repeatCount="infinite" android:repeatMode="reverse"
+                android:valueType="floatType" android:interpolator="@android:interpolator/accelerate_decelerate"/>
+        </aapt:attr>
+    </target>
+    <target android:name="f2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="360"
+                    android:duration="12000" android:repeatCount="infinite" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="6" android:valueTo="-6"
+                    android:duration="3000" android:repeatCount="infinite" android:repeatMode="reverse"
+                    android:valueType="floatType"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="f3">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="rotation" android:valueFrom="0" android:valueTo="-360"
+                    android:duration="16000" android:repeatCount="infinite" android:valueType="floatType"
+                    android:interpolator="@android:interpolator/linear"/>
+                <objectAnimator android:propertyName="translateY" android:valueFrom="-10" android:valueTo="10"
+                    android:duration="3400" android:repeatCount="infinite" android:repeatMode="reverse"
+                    android:valueType="floatType"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="f4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="-8" android:valueTo="8"
+                android:duration="2800" android:repeatCount="infinite" android:repeatMode="reverse"
+                android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+    <target android:name="f5">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1100" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1"/>
+                    <keyframe android:fraction="0.15" android:value="1.25"/>
+                    <keyframe android:fraction="0.3" android:value="1"/>
+                    <keyframe android:fraction="0.45" android:value="1.15"/>
+                    <keyframe android:fraction="0.6" android:value="1"/>
+                    <keyframe android:fraction="1" android:value="1"/>
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1"/>
+                    <keyframe android:fraction="0.15" android:value="1.25"/>
+                    <keyframe android:fraction="0.3" android:value="1"/>
+                    <keyframe android:fraction="0.45" android:value="1.15"/>
+                    <keyframe android:fraction="0.6" android:value="1"/>
+                    <keyframe android:fraction="1" android:value="1"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="f6">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:valueFrom="-20" android:valueTo="20"
+                android:duration="2000" android:repeatCount="infinite" android:repeatMode="reverse"
+                android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+    <target android:name="f7">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="6" android:valueTo="-8"
+                android:duration="2000" android:repeatCount="infinite" android:repeatMode="reverse"
+                android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+</animated-vector>

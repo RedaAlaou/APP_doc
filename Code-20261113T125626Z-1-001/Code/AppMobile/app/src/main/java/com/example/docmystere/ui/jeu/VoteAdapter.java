@@ -54,8 +54,15 @@ public class VoteAdapter extends RecyclerView.Adapter<VoteAdapter.ViewHolder> {
             if (resId != 0) holder.ivAvatar.setImageResource(resId);
         }
 
-        // Croix rouge si sélectionné (comme les maquettes)
-        holder.ivCroix.setVisibility(position == selectedPosition ? View.VISIBLE : View.GONE);
+        holder.ivAvatar.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                com.example.docmystere.ui.common.Avatars.couleur(joueur.getNom())));
+
+        // Croix rouge + agrandissement si sélectionné
+        boolean choisi = position == selectedPosition;
+        holder.ivCroix.setVisibility(choisi ? View.VISIBLE : View.GONE);
+        holder.itemView.animate().scaleX(choisi ? 1.1f : 1f).scaleY(choisi ? 1.1f : 1f)
+                .setDuration(180).start();
+        holder.itemView.setAlpha(selectedPosition < 0 || choisi ? 1f : 0.55f);
 
         holder.itemView.setOnClickListener(v -> {
 
@@ -65,11 +72,9 @@ public class VoteAdapter extends RecyclerView.Adapter<VoteAdapter.ViewHolder> {
                 return;
             }
 
-            int old = selectedPosition;
             selectedPosition = adapterPosition;
-
-            notifyItemChanged(old);
-            notifyItemChanged(adapterPosition);
+            // Toutes les cases changent : la choisie grossit, les autres s'estompent
+            notifyItemRangeChanged(0, getItemCount());
 
             listener.onVote(joueurs.get(adapterPosition));
         });

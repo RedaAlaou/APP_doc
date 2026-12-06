@@ -14,7 +14,7 @@ import com.docmystere.R;
 import com.example.docmystere.ui.MainActivity;
 
 /**
- * Fragment splash — affiché 4 secondes au démarrage.
+ * Fragment splash — affiché ~3 secondes au démarrage.
  * Navigue vers AccueilFragment après le délai.
  * Le Handler est annulé si le fragment est détruit
  * pour éviter IllegalStateException.
@@ -36,6 +36,15 @@ public class SplashFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Animations : décor flottant, logo qui « pop », ECG, mascotte
+        com.example.docmystere.ui.common.Anim.demarrerAvd(view.findViewById(R.id.iv_deco));
+        com.example.docmystere.ui.common.Anim.popIn(view.findViewById(R.id.iv_logo), 100);
+        com.example.docmystere.ui.common.Anim.slideUp(view.findViewById(R.id.tv_titre), 300);
+        com.example.docmystere.ui.common.Anim.slideUp(view.findViewById(R.id.tv_sous_titre), 420);
+        com.example.docmystere.ui.common.Anim.demarrerAvd(view.findViewById(R.id.iv_ecg));
+        com.example.docmystere.ui.common.Anim.popIn(view.findViewById(R.id.iv_mascotte), 600);
+        com.example.docmystere.ui.common.Anim.demarrerAvd(view.findViewById(R.id.iv_mascotte));
+
         navigationRunnable = () -> {
             // Vérifier que le fragment est encore attaché avant de naviguer
             if (isAdded() && !isDetached() && getActivity() != null) {
@@ -44,7 +53,7 @@ public class SplashFragment extends Fragment {
             }
         };
 
-        handler.postDelayed(navigationRunnable, 4000);
+        handler.postDelayed(navigationRunnable, 3200);
     }
 
     @Override

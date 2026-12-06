@@ -36,6 +36,12 @@ public class PartieEnCours {
     private Joueur joueurElimine;
     private String resultatVictoire;
 
+    // Suivi pour l'historique (tests de thèse) et les manches
+    private int     specialiteId;
+    private String  specialiteNom;
+    private long    dateDebut;          // ms, moment où les rôles sont distribués
+    private boolean resultatEnregistre; // évite d'enregistrer deux fois la même partie
+
     // ===================================================
     // SINGLETON
     // ===================================================
@@ -147,7 +153,38 @@ public class PartieEnCours {
     // ===================================================
     // RÉINITIALISER
     // ===================================================
+    // ===================================================
+    // DÉBUT DE PARTIE — pour mesurer la durée
+    // ===================================================
+    public void marquerDebut() {
+        dateDebut = System.currentTimeMillis();
+        resultatEnregistre = false;
+    }
+
+    /**
+     * Prépare une nouvelle manche : on garde le mode et le chapitre,
+     * on oublie la carte, les rôles, les phases et le résultat.
+     * Les joueurs sont reconstruits depuis la Session (scores remis à 0
+     * pour la manche, le cumul reste dans la Session).
+     */
+    public void preparerNouvelleManche() {
+        carte            = null;
+        carteMauvaisDoc  = null;
+        tour             = 0;
+        joueurs          = new ArrayList<>();
+        phases           = new ArrayList<>();
+        phaseIndex       = 0;
+        joueurElimine    = null;
+        resultatVictoire = null;
+        dateDebut        = 0;
+        resultatEnregistre = false;
+    }
+
     public void reset() {
+        specialiteId     = 0;
+        specialiteNom    = null;
+        dateDebut        = 0;
+        resultatEnregistre = false;
         modeJeu          = null;
         carte            = null;
         carteMauvaisDoc  = null;
@@ -182,4 +219,19 @@ public class PartieEnCours {
     public void setJoueurs(List<Joueur> j)          { this.joueurs = j; }
     public void setPhases(List<PhaseQuestion> p)    { this.phases = p; phaseIndex = 0; }
     public void setResultatVictoire(String r)       { this.resultatVictoire = r; }
+
+    public int     getSpecialiteId()               { return specialiteId; }
+    public String  getSpecialiteNom()              { return specialiteNom; }
+    public long    getDateDebut()                  { return dateDebut; }
+    public boolean isResultatEnregistre()          { return resultatEnregistre; }
+    public void    setResultatEnregistre(boolean b) { this.resultatEnregistre = b; }
+    public void setSpecialite(int id, String nom) {
+        this.specialiteId  = id;
+        this.specialiteNom = nom;
+    }
+
+    /** Nom technique du mode : "ModeMystere", "ModeMystereEtMauvaisDoc"… */
+    public String getNomMode() {
+        return modeJeu != null ? modeJeu.getClass().getSimpleName() : "ModeMystere";
+    }
 }

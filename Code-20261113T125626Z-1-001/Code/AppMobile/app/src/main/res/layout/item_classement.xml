@@ -1,56 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Item classement — avatar + nom + score total (rôle caché) -->
+<!-- Ligne du classement : rang, avatar, nom (+ détail), score -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_dm_card"
     android:gravity="center_vertical"
-    android:padding="16dp"
-    android:layout_marginBottom="16dp"
-    android:layout_marginHorizontal="16dp"
-    android:background="@drawable/bg_ligne_classement">
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="15dp">
 
-    <!-- Avatar circulaire du joueur -->
-    <ImageView
-        android:id="@+id/iv_classement_avatar"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@mipmap/ic_launcher"
-        android:background="@drawable/bg_avatar_circle"
-        android:scaleType="centerCrop"
-        android:layout_marginEnd="16dp"/>
-
-    <!-- Numéro + Nom du joueur -->
     <TextView
-        android:id="@+id/tv_classement_nom"
+        android:id="@+id/tv_rang"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_dm_circle"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:textColor="@color/blanc"
+        android:textSize="16sp"
+        tools:text="1"/>
+
+    <FrameLayout
+        android:layout_width="58dp"
+        android:layout_height="62dp"
+        android:layout_marginStart="10dp">
+
+        <ImageView
+            android:id="@+id/iv_classement_avatar"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:background="@drawable/bg_dm_avatar"
+            android:padding="3dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"/>
+
+        <ImageView
+            android:id="@+id/iv_couronne"
+            android:layout_width="28dp"
+            android:layout_height="22dp"
+            android:layout_gravity="top|center_horizontal"
+            android:src="@drawable/ic_couronne"
+            android:visibility="gone"
+            android:importantForAccessibility="no"/>
+    </FrameLayout>
+
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
-        android:text="joueur"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"/>
+        android:orientation="vertical">
 
-    <!-- Rôle du joueur — caché dans le classement -->
-    <TextView
-        android:id="@+id/tv_classement_points"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Médecin"
-        android:textSize="14sp"
-        android:textColor="#F4A622"
-        android:layout_marginEnd="16dp"
-        android:visibility="gone"/>
+        <TextView
+            android:id="@+id/tv_classement_nom"
+            style="@style/DM.Text.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/dm_ink"
+            tools:text="Roushdat"/>
 
-    <!-- Score total en grand -->
+        <TextView
+            android:id="@+id/tv_classement_points"
+            style="@style/DM.Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="2 victoires · 3 manches"/>
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tv_classement_score"
+        style="@style/DM.Text.Title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="50 pts"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#F4A622"/>
-
+        android:textColor="@color/dm_teal"
+        android:textSize="24sp"
+        tools:text="15 pts"/>
 </LinearLayout>

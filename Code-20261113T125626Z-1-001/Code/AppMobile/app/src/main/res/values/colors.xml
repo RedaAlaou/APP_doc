@@ -1,48 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ===== COULEURS PRINCIPALES (maquettes) ===== -->
+    <!-- =========================================================
+         PALETTE DOCMYSTÈRE v2 — style « carte de jeu »
+         Fond crème, bandeaux bleu-vert, panneaux beiges,
+         accents corail / moutarde / violet.
+         ========================================================= -->
 
-    <!-- Orange — boutons principaux, titres jeu -->
-    <color name="primary">#F4A622</color>
+    <!-- Bleu-vert (couleur de marque) -->
+    <color name="dm_teal">#1B7F7A</color>
+    <color name="dm_teal_dark">#125C58</color>
+    <color name="dm_teal_light">#D5ECE8</color>
 
-    <!-- Teal — boutons secondaires, éléments positifs -->
-    <color name="secondary">#2ECC9A</color>
+    <!-- Fonds papier -->
+    <color name="dm_cream">#F7F0DF</color>
+    <color name="dm_cream_dark">#EFE5CC</color>
+    <color name="dm_paper">#FFFBF2</color>
+    <color name="dm_beige">#EFE3C6</color>
+    <color name="dm_beige_dark">#DCCAA2</color>
 
-    <!-- Rouge — alertes, Mauvais Docteur -->
-    <color name="danger">#E74C3C</color>
+    <!-- Encre -->
+    <color name="dm_ink">#24244A</color>
+    <color name="dm_ink_soft">#5C5C7A</color>
+    <color name="dm_ink_faint">#9A97A8</color>
 
-    <!-- ===== FONDS SOMBRES (écrans de jeu) ===== -->
-    <color name="bg_dark">#0D0D1A</color>
-    <color name="bg_dark_card">#1E1E3A</color>
-    <color name="bg_dark_card2">#252550</color>
+    <!-- Accents -->
+    <color name="dm_coral">#EC6A5C</color>
+    <color name="dm_coral_dark">#C24B3F</color>
+    <color name="dm_mustard">#F2B33D</color>
+    <color name="dm_mustard_dark">#C98A16</color>
+    <color name="dm_sky">#6CC3E0</color>
 
-    <!-- ===== FONDS CLAIRS (écrans config / carte pathologie) ===== -->
-    <color name="bg_light">#F5F0E0</color>
-    <color name="bg_light_card">#FFFFFF</color>
+    <!-- Couleurs de rôles -->
+    <color name="role_bon">#2E9E6E</color>
+    <color name="role_bon_dark">#1F7550</color>
+    <color name="role_bon_light">#DDF2E7</color>
+    <color name="role_mauvais">#E0574A</color>
+    <color name="role_mauvais_dark">#A93A30</color>
+    <color name="role_mauvais_light">#FBE1DD</color>
+    <color name="role_mystere">#5B3FA8</color>
+    <color name="role_mystere_dark">#3B2777</color>
+    <color name="role_mystere_light">#E7E0F6</color>
 
-    <!-- ===== TEXTES ===== -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#B0B0C0</color>
-    <color name="text_dark">#1A1A2E</color>
-    <color name="text_muted">#7070A0</color>
+    <!-- Médailles -->
+    <color name="medal_or">#F2B33D</color>
+    <color name="medal_argent">#A9B4C2</color>
+    <color name="medal_bronze">#CD8A52</color>
 
-    <!-- ===== COULEURS BRANCHES (grille maquettes) ===== -->
-    <color name="branche_teal">#2ECC9A</color>
-    <color name="branche_rouge">#E74C3C</color>
-    <color name="branche_bleu">#3498DB</color>
-    <color name="branche_vert">#27AE60</color>
-    <color name="branche_violet">#8E44AD</color>
-    <color name="branche_orange">#E67E22</color>
+    <!-- ===== Anciens noms conservés (compatibilité) ===== -->
+    <color name="primary">@color/dm_teal</color>
+    <color name="secondary">@color/dm_teal</color>
+    <color name="danger">@color/dm_coral</color>
+    <color name="bg_dark">@color/dm_cream</color>
+    <color name="bg_dark_card">@color/dm_paper</color>
+    <color name="bg_dark_card2">@color/dm_beige</color>
+    <color name="bg_light">@color/dm_cream</color>
+    <color name="bg_light_card">@color/dm_paper</color>
+    <color name="text_primary">@color/dm_ink</color>
+    <color name="text_secondary">@color/dm_ink_soft</color>
+    <color name="text_dark">@color/dm_ink</color>
+    <color name="text_muted">@color/dm_ink_faint</color>
 
-    <!-- ===== COULEURS AVATARS (pastel maquettes) ===== -->
-    <color name="avatar_saumon">#F08080</color>
-    <color name="avatar_teal">#2ECC9A</color>
-    <color name="avatar_beige">#F5CBA7</color>
-    <color name="avatar_violet">#BB8FCE</color>
-    <color name="avatar_bleu">#85C1E9</color>
-    <color name="avatar_vert">#82E0AA</color>
+    <color name="branche_teal">#1B7F7A</color>
+    <color name="branche_rouge">#EC6A5C</color>
+    <color name="branche_bleu">#3B8FD0</color>
+    <color name="branche_vert">#2E9E6E</color>
+    <color name="branche_violet">#5B3FA8</color>
+    <color name="branche_orange">#E8912F</color>
 
-
+    <color name="avatar_saumon">#F4A79B</color>
+    <color name="avatar_teal">#8FD3C9</color>
+    <color name="avatar_beige">#F5D9A8</color>
+    <color name="avatar_violet">#C9B6EC</color>
+    <color name="avatar_bleu">#A9D6F0</color>
+    <color name="avatar_vert">#A8E0BE</color>
 
     <color name="black">#000000</color>
     <color name="blanc">#FFFFFF</color>

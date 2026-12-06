@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Croix rouge qui « pop » puis se dessine (mauvais vote / mauvaise réponse) -->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="120dp" android:height="120dp"
+            android:viewportWidth="120" android:viewportHeight="120">
+            <group android:name="disque" android:pivotX="60" android:pivotY="60" android:scaleX="0" android:scaleY="0">
+                <path android:fillColor="#A93A30" android:pathData="M10,64 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0"/>
+                <path android:fillColor="#E0574A" android:pathData="M10,58 a50,50 0 1,0 100,0 a50,50 0 1,0 -100,0"/>
+            </group>
+            <path android:name="trait1"
+                android:strokeColor="#FFFBF2" android:strokeWidth="11" android:strokeLineCap="round"
+                android:trimPathEnd="0" android:pathData="M42,40 L78,76"/>
+            <path android:name="trait2"
+                android:strokeColor="#FFFBF2" android:strokeWidth="11" android:strokeLineCap="round"
+                android:trimPathEnd="0" android:pathData="M78,40 L42,76"/>
+        </vector>
+    </aapt:attr>
+    <target android:name="disque">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1"
+                    android:duration="450" android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
+                    android:duration="450" android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="trait1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="300" android:duration="250" android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+    <target android:name="trait2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="520" android:duration="250" android:valueType="floatType"/>
+        </aapt:attr>
+    </target>
+</animated-vector>

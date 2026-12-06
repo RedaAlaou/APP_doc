@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trophée doré avec reflet lumineux qui passe en boucle -->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="160dp" android:height="160dp"
+            android:viewportWidth="160" android:viewportHeight="160">
+            <!-- Anses -->
+            <path android:strokeColor="#C98A16" android:strokeWidth="9" android:strokeLineCap="round"
+                android:pathData="M40,36 Q12,36 14,58 Q16,80 46,84"/>
+            <path android:strokeColor="#C98A16" android:strokeWidth="9" android:strokeLineCap="round"
+                android:pathData="M120,36 Q148,36 146,58 Q144,80 114,84"/>
+            <!-- Pied -->
+            <path android:fillColor="#C98A16" android:pathData="M70,104 L90,104 L95,130 L65,130 Z"/>
+            <path android:fillColor="#5A3A1E" android:pathData="M46,128 L114,128 Q118,128 118,132 L118,146 Q118,150 114,150 L46,150 Q42,150 42,146 L42,132 Q42,128 46,128 Z"/>
+            <path android:fillColor="#F2B33D" android:pathData="M62,134 L98,134 L98,142 L62,142 Z"/>
+            <!-- Coupe -->
+            <path android:fillColor="#F2B33D" android:strokeColor="#C98A16" android:strokeWidth="4"
+                android:pathData="M36,22 L124,22 L124,50 Q124,104 80,108 Q36,104 36,50 Z"/>
+            <!-- Reflet animé, découpé à la forme de la coupe -->
+            <group>
+                <clip-path android:pathData="M36,22 L124,22 L124,50 Q124,104 80,108 Q36,104 36,50 Z"/>
+                <group android:name="reflet" android:translateX="-90">
+                    <path android:fillColor="#FFFFFF" android:fillAlpha="0.55"
+                        android:pathData="M40,10 L62,10 L40,120 L18,120 Z"/>
+                </group>
+            </group>
+            <!-- Étoile -->
+            <path android:fillColor="#FFFBF2"
+                android:pathData="M80,38 L86.5,52.5 L102,54 L90,64.5 L93.5,80 L80,72 L66.5,80 L70,64.5 L58,54 L73.5,52.5 Z"/>
+        </vector>
+    </aapt:attr>
+    <target android:name="reflet">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2600" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="-90"/>
+                    <keyframe android:fraction="0.45" android:value="130"/>
+                    <keyframe android:fraction="1" android:value="130"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

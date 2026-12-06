@@ -17,7 +17,8 @@ import com.docmystere.databinding.ItemCarteSectionBinding;
 import com.example.docmystere.model.CartePathologie;
 import com.example.docmystere.model.PartieEnCours;
 import com.example.docmystere.ui.MainActivity;
-import com.example.docmystere.ui.accueil.AccueilFragment;
+import com.example.docmystere.ui.common.Anim;
+import com.example.docmystere.ui.configuration.SaisieJoueursFragment;
 
 import java.util.Locale;
 import java.util.Set;
@@ -55,9 +56,11 @@ public class CartePathologieFragment extends Fragment {
 
         if (carte != null) {
             // Spécialité
-            binding.tvSpecialiteNom.setText(
-                    carte.getSpecialiteNom() != null ? carte.getSpecialiteNom() : ""
-            );
+            String chapitre = carte.getSpecialiteNom() != null
+                    ? carte.getSpecialiteNom() : PartieEnCours.getInstance().getSpecialiteNom();
+            binding.tvSpecialiteNom.setText(nullSafe(chapitre));
+            binding.tvSpecialiteNom.setVisibility(
+                    nullSafe(chapitre).isEmpty() ? View.GONE : View.VISIBLE);
 
             // Nom de la pathologie
             binding.tvNom.setText(carte.getNom());
@@ -82,6 +85,12 @@ public class CartePathologieFragment extends Fragment {
 
             // Résumé
             binding.tvResume.setText(nullSafe(carte.getResume()));
+            boolean sansCategorie = nullSafe(carte.getCategorie()).trim().isEmpty();
+            boolean sansAppareil  = nullSafe(carte.getAppareil()).trim().isEmpty();
+            binding.layoutCategorie.setVisibility(sansCategorie ? View.GONE : View.VISIBLE);
+            binding.layoutAppareil.setVisibility(sansAppareil ? View.GONE : View.VISIBLE);
+            binding.layoutResume.setVisibility(
+                    nullSafe(carte.getResume()).trim().isEmpty() ? View.GONE : View.VISIBLE);
 
             // Construire le texte à lire
             texteALire = construireTexteOral(carte);
@@ -103,13 +112,27 @@ public class CartePathologieFragment extends Fragment {
         // Bouton audio → ouvre le dialog
         binding.btnAudio.setOnClickListener(v -> afficherDialogLectureVocale());
 
-        // Bouton Nouvelle Partie → arrêter TTS + reset + retour accueil
+        // Nouvelle manche avec les mêmes joueurs (même chapitre)
         binding.btnNouvellePartie.setOnClickListener(v -> {
             arreterLecture();
-            PartieEnCours.getInstance().reset();
-            ((MainActivity) requireActivity())
-                    .replaceFragment(new AccueilFragment(), false);
+            PartieEnCours partie = PartieEnCours.getInstance();
+            int specialiteId = partie.getSpecialiteId();
+            String specialiteNom = partie.getSpecialiteNom();
+            partie.preparerNouvelleManche();
+            MainActivity.get(this).retourAccueilPuis(
+                    SaisieJoueursFragment.newInstance(specialiteId, specialiteNom));
         });
+
+        // Retour à l'accueil (la session reste active)
+        binding.btnAccueil.setOnClickListener(v -> {
+            arreterLecture();
+            PartieEnCours.getInstance().reset();
+            MainActivity.get(this).retourAccueilPuis(null);
+        });
+
+        Anim.demarrerAvd(binding.ivMascotte);
+        Anim.cascade(binding.llCarte, 60, 50);
+        Anim.effetAppui(binding.btnNouvellePartie, binding.btnAccueil, binding.btnAudio);
     }
 
     /**

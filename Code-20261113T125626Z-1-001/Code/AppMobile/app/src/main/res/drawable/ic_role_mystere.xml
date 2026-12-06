@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge Doc Mystère : point d'interrogation doré sur disque violet -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#3B2777" android:pathData="M8,51 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:fillColor="#5B3FA8" android:pathData="M8,47 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:strokeColor="#F2B33D" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M36,36 Q36,22 48.5,22 Q61,22 61,34 Q61,42 53,46 Q48,48.5 48,55 L48,57"/>
+    <path android:fillColor="#F2B33D" android:pathData="M42.5,70 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"/>
+</vector>

@@ -62,6 +62,12 @@ public class JeuViewModel extends AndroidViewModel {
     // 3. Notifie l'UI via _rolesAttribues
     // ===================================================
     public void attribuerRolesEtDemarrer() {
+        // Nouvelle partie / nouvelle manche : oublier l'état de la précédente
+        _rolesAttribues.setValue(false);
+        _attributionTerminee.setValue(false);
+        _phaseTerminee.setValue(false);
+        PartieEnCours.getInstance().setCarteMauvaisDoc(null);
+
         AppDatabase.dbExecutor.execute(() -> {
             PartieEnCours partie = PartieEnCours.getInstance();
 

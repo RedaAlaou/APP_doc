@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Mascotte DocMystère (SVG animé) :
+      - les yeux clignent toutes les ~3 s
+      - la loupe oscille dans la main
+      - le chapeau sautille légèrement
+    Démarrer avec Anim.demarrerAvd(imageView).
+-->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="200dp"
+            android:height="220dp"
+            android:viewportWidth="200"
+            android:viewportHeight="220">
+
+            <!-- Ombre au sol -->
+            <path
+                android:fillColor="#22000000"
+                android:pathData="M40,214 a60,6 0 1,0 120,0 a60,6 0 1,0 -120,0"/>
+
+            <!-- Corps : imperméable -->
+            <path
+                android:fillColor="#9C6A35"
+                android:strokeColor="#3B2A1A"
+                android:strokeWidth="3"
+                android:pathData="M38,214 L38,186 Q38,160 70,151 L130,151 Q162,160 162,186 L162,214 Z"/>
+            <!-- Revers -->
+            <path android:fillColor="#7A4F24" android:pathData="M70,151 L94,190 L84,151 Z"/>
+            <path android:fillColor="#7A4F24" android:pathData="M130,151 L106,190 L116,151 Z"/>
+            <!-- Chemise + cravate -->
+            <path android:fillColor="#FFFBF2" android:pathData="M84,151 L116,151 L100,186 Z"/>
+            <path android:fillColor="#1B7F7A" android:pathData="M96,156 L104,156 L107,182 L100,192 L93,182 Z"/>
+            <!-- Boutons -->
+            <path android:fillColor="#3B2A1A" android:pathData="M96,202 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+
+            <!-- Oreilles -->
+            <path android:fillColor="#F7C948" android:strokeColor="#3B2A1A" android:strokeWidth="3"
+                android:pathData="M46,110 a9,10 0 1,0 18,0 a9,10 0 1,0 -18,0"/>
+            <path android:fillColor="#F7C948" android:strokeColor="#3B2A1A" android:strokeWidth="3"
+                android:pathData="M136,110 a9,10 0 1,0 18,0 a9,10 0 1,0 -18,0"/>
+
+            <!-- Tête -->
+            <path
+                android:fillColor="#F7C948"
+                android:strokeColor="#3B2A1A"
+                android:strokeWidth="3"
+                android:pathData="M54,106 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0"/>
+
+            <!-- Joues -->
+            <path android:fillColor="#F29E7A" android:fillAlpha="0.7"
+                android:pathData="M64,124 a8,6 0 1,0 16,0 a8,6 0 1,0 -16,0"/>
+            <path android:fillColor="#F29E7A" android:fillAlpha="0.7"
+                android:pathData="M120,124 a8,6 0 1,0 16,0 a8,6 0 1,0 -16,0"/>
+
+            <!-- Sourcils -->
+            <path android:strokeColor="#3B2A1A" android:strokeWidth="4" android:strokeLineCap="round"
+                android:pathData="M74,92 Q83,86 92,91"/>
+            <path android:strokeColor="#3B2A1A" android:strokeWidth="4" android:strokeLineCap="round"
+                android:pathData="M108,89 Q117,83 126,88"/>
+
+            <!-- Yeux (groupe animé : clignement) -->
+            <group android:name="yeux" android:pivotX="100" android:pivotY="106">
+                <path android:fillColor="#2B1D10"
+                    android:pathData="M78,106 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0"/>
+                <path android:fillColor="#2B1D10"
+                    android:pathData="M110,106 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0"/>
+                <path android:fillColor="#FFFFFF"
+                    android:pathData="M84,102 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"/>
+                <path android:fillColor="#FFFFFF"
+                    android:pathData="M116,102 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"/>
+            </group>
+
+            <!-- Sourire malicieux -->
+            <path android:strokeColor="#3B2A1A" android:strokeWidth="4" android:strokeLineCap="round"
+                android:pathData="M86,128 Q101,140 116,126"/>
+
+            <!-- Chapeau (groupe animé : petit saut) -->
+            <group android:name="chapeau">
+                <path
+                    android:fillColor="#9C6A35"
+                    android:strokeColor="#3B2A1A"
+                    android:strokeWidth="3"
+                    android:pathData="M62,66 Q60,26 100,22 Q140,26 138,66 Z"/>
+                <path android:fillColor="#3B2A1A" android:pathData="M61,54 Q100,60 139,54 L139,66 Q100,72 61,66 Z"/>
+                <path
+                    android:fillColor="#8A5B2B"
+                    android:strokeColor="#3B2A1A"
+                    android:strokeWidth="3"
+                    android:pathData="M34,68 Q100,52 166,68 Q172,76 160,78 Q100,68 40,78 Q28,76 34,68 Z"/>
+                <path android:strokeColor="#C9955C" android:strokeWidth="3" android:strokeLineCap="round"
+                    android:pathData="M78,34 Q86,28 96,28"/>
+            </group>
+
+            <!-- Loupe (groupe animé : oscillation autour de la main) -->
+            <group android:name="loupe" android:pivotX="160" android:pivotY="168">
+                <path android:strokeColor="#5A3A1E" android:strokeWidth="10" android:strokeLineCap="round"
+                    android:pathData="M146,136 L162,162"/>
+                <path android:fillColor="#BFE6F2" android:fillAlpha="0.55"
+                    android:pathData="M100,108 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0"/>
+                <path android:fillColor="#00000000" android:strokeColor="#5A3A1E" android:strokeWidth="7"
+                    android:pathData="M100,108 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0"/>
+                <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round"
+                    android:strokeAlpha="0.9" android:pathData="M110,98 Q116,90 126,90"/>
+                <!-- Main -->
+                <path android:fillColor="#F7C948" android:strokeColor="#3B2A1A" android:strokeWidth="3"
+                    android:pathData="M150,166 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Clignement des yeux -->
+    <target android:name="yeux">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="3400" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1"/>
+                    <keyframe android:fraction="0.88" android:value="1"/>
+                    <keyframe android:fraction="0.92" android:value="0.1"/>
+                    <keyframe android:fraction="0.96" android:value="1"/>
+                    <keyframe android:fraction="1" android:value="1"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <!-- Loupe qui oscille -->
+    <target android:name="loupe">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2600" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0"/>
+                    <keyframe android:fraction="0.25" android:value="-7"/>
+                    <keyframe android:fraction="0.5" android:value="2"/>
+                    <keyframe android:fraction="0.75" android:value="-4"/>
+                    <keyframe android:fraction="1" android:value="0"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <!-- Chapeau qui sautille -->
+    <target android:name="chapeau">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="3400" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0"/>
+                    <keyframe android:fraction="0.4" android:value="0"/>
+                    <keyframe android:fraction="0.46" android:value="-6"/>
+                    <keyframe android:fraction="0.52" android:value="0"/>
+                    <keyframe android:fraction="0.56" android:value="-2"/>
+                    <keyframe android:fraction="0.6" android:value="0"/>
+                    <keyframe android:fraction="1" android:value="0"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

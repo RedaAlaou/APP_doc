@@ -1,174 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fragment phase de questions -->
-<!-- Fond sombre, card arrondie, avatars circulaires, bouton avec bordure dorée -->
+<!-- Phase de questions : qui interroge qui -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_dm_screen"
     android:orientation="vertical"
-    android:background="#0d0d1a"
-    android:padding="24dp">
+    android:padding="20dp">
 
-    <!-- Header : titre + logo -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
 
-        android:layout_marginBottom="16dp">
-
-        <!-- Titre Phase de Questions en orange/doré -->
         <TextView
             android:id="@+id/tv_titre"
+            style="@style/DM.Text.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Phase de Questions"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="#F4A622"/>
+            android:text="Phase de questions"
+            android:textSize="24sp"/>
 
-        <!-- Logo DocMystère en haut à droite -->
-        <ImageView
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:src="@drawable/ic_logo_docmystere"
-            android:background="@drawable/bg_circle_noir"
-            android:padding="2dp"/>
-
+        <TextView
+            android:id="@+id/tv_progression"
+            style="@style/DM.Text.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dm_chip"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:text="Question 1 / 5"
+            android:textSize="12sp"/>
     </LinearLayout>
 
-    <!-- Espace flexible avant la card pour centrer -->
+    <ImageView
+        android:id="@+id/iv_ecg"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/avd_ecg"
+        android:importantForAccessibility="no"/>
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
-    <!-- Progression Question X / Y -->
-    <TextView
-        android:id="@+id/tv_progression"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Question 1 / 5"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#AAAAAA"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="10dp"/>
-
-
-    <!-- Card poseur → cible -->
-    <androidx.cardview.widget.CardView
+    <LinearLayout
+        android:id="@+id/layout_duel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="24dp"
-        app:cardBackgroundColor="#1a1a2e"
-        app:cardElevation="0dp"
-        android:layout_marginBottom="40dp">
+        android:background="@drawable/bg_dm_card"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="29dp">
+
+        <ImageView
+            android:id="@+id/iv_avatar_poseur"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_dm_avatar"
+            android:padding="4dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            android:importantForAccessibility="no"/>
+
+        <TextView
+            android:id="@+id/tv_poseur"
+            style="@style/DM.Text.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Fatou"
+            android:textColor="@color/dm_teal"
+            android:textSize="38sp"/>
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/layout_fleche"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_gravity="center_horizontal"
-            android:padding="24dp">
+            android:layout_marginVertical="12dp"
+            android:background="@drawable/bg_dm_panel"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp">
 
-            <!-- Poseur avec avatar -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="16dp">
-
-                <!-- Avatar poseur circulaire -->
-                <ImageView
-                    android:id="@+id/iv_avatar_poseur"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:src="@mipmap/ic_launcher"
-                    android:background="@drawable/bg_avatar_circle"
-                    android:scaleType="centerCrop"/>
-
-                <!-- Nom poseur en orange/doré -->
-                <TextView
-                    android:id="@+id/tv_poseur"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="fatou"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:textColor="#F4A622"
-                    android:layout_marginStart="16dp"/>
-
-            </LinearLayout>
-
-            <!-- Texte "pose une question à" -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="pose une question à"
-                android:textSize="25sp"
-                android:textColor="#AAAAAA"
-                android:textStyle="italic|bold"
-                android:layout_marginBottom="16dp"
-                android:layout_marginStart="8dp"/>
+                android:textColor="@color/dm_ink_soft"
+                android:textSize="17sp"/>
 
-            <!-- Cible avec avatar -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <!-- Avatar cible circulaire -->
-                <ImageView
-                    android:id="@+id/iv_avatar_cible"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:src="@mipmap/ic_launcher"
-                    android:background="@drawable/bg_avatar_circle"
-                    android:scaleType="centerCrop"/>
-
-                <!-- Nom cible en teal -->
-                <TextView
-                    android:id="@+id/tv_cible"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="moulay"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:textColor="#2ECC9A"
-                    android:layout_marginStart="16dp"/>
-
-            </LinearLayout>
-
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="6dp"
+                android:rotation="90"
+                android:src="@drawable/ic_dm_arrow_forward"
+                app:tint="@color/dm_coral"
+                android:importantForAccessibility="no"/>
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
 
-    <!-- Espace flexible -->
+        <ImageView
+            android:id="@+id/iv_avatar_cible"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_dm_avatar"
+            android:padding="4dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            android:importantForAccessibility="no"/>
+
+        <TextView
+            android:id="@+id/tv_cible"
+            style="@style/DM.Text.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Moulay"
+            android:textColor="@color/dm_coral"
+            android:textSize="38sp"/>
+    </LinearLayout>
+
+    <TextView
+        style="@style/DM.Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="Une question clinique… sans jamais dire le mot !"/>
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
-    <!-- Bouton Suivant avec bordure dorée -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_suivant"
+        style="@style/DM.Button"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Suivant"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:textColor="#F4A622"
-        app:backgroundTint="#1a1a2e"
-        app:strokeColor="#F4A622"
-        app:strokeWidth="2dp"
-        app:cornerRadius="30dp"
-        android:layout_marginBottom="60dp"/>
-
+        android:layout_height="64dp"
+        android:text="Question suivante"
+        app:icon="@drawable/ic_dm_arrow_forward"
+        app:iconGravity="textEnd"/>
 </LinearLayout>

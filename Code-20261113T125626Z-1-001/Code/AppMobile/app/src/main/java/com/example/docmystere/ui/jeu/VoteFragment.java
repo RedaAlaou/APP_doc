@@ -35,8 +35,7 @@ import java.util.Map;
  *   - Imposteur/Mauvais Doc survivant → +5 (après élimination)
  *
  * Couleurs bouton :
- *   - Avant sélection  → orange #F4A622
- *   - Après sélection  → rouge  #E74C3C
+ *   - Bouton corail désactivé tant qu'aucun joueur n'est choisi
  */
 public class VoteFragment extends Fragment {
 
@@ -98,7 +97,10 @@ public class VoteFragment extends Fragment {
         Joueur voteur = joueursActifs.get(indexVoteurCourant);
 
         // Afficher le nom du voteur
-        binding.tvVotant.setText( voteur.getNom() + " c'est vôtre tour de voter");
+        binding.tvVotant.setText(voteur.getNom() + ", à toi de voter");
+        com.example.docmystere.ui.common.Anim.slideUp(binding.layoutVotant, 0);
+        binding.ivAvatarVotant.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                com.example.docmystere.ui.common.Avatars.couleur(voteur.getNom())));
 
         // Afficher la progression
         binding.tvProgression.setText(
@@ -129,9 +131,6 @@ public class VoteFragment extends Fragment {
         // Bouton orange par défaut — pas encore de sélection
         binding.btnVoter.setEnabled(false);
         binding.btnVoter.setText("Voter");
-        binding.btnVoter.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(Color.parseColor("#F4A622"))
-        );
 
         // Grille des joueurs à voter
         binding.rvJoueursVote.setLayoutManager(
@@ -142,11 +141,10 @@ public class VoteFragment extends Fragment {
             // Un candidat est sélectionné → bouton rouge et actif
             candidatSelectionne = joueur;
             binding.btnVoter.setEnabled(true);
-            binding.btnVoter.setText("Voter pour " + joueur.getNom());
-            binding.btnVoter.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(Color.parseColor("#E74C3C"))
-            );
+            binding.btnVoter.setText("Je vote contre " + joueur.getNom());
+            com.example.docmystere.ui.common.Anim.popIn(binding.btnVoter, 0);
         });
+        binding.rvJoueursVote.setItemAnimator(null); // garder l'estompage des non-choisis
         binding.rvJoueursVote.setAdapter(adapter);
     }
 

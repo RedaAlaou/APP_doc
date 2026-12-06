@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panneau beige (sections Définition / Signes clés) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/dm_beige"/>
+    <corners android:radius="20dp"/>
+</shape>

@@ -77,6 +77,20 @@ public class SaisieJoueursViewModel extends AndroidViewModel {
         _erreur.setValue(null);
     }
 
+    // Pré-remplir avec les joueurs de la session (nouvelle manche) — une seule fois
+    private boolean prerempli = false;
+    public void preremplir(List<Joueur> liste) {
+        if (prerempli) return;
+        prerempli = true;
+        List<Joueur> actuels = _joueurs.getValue();
+        if (actuels == null || actuels.isEmpty()) _joueurs.setValue(new ArrayList<>(liste));
+    }
+
+    // Vider la liste (nouvelle session / nouveau groupe)
+    public void viderJoueurs() {
+        _joueurs.setValue(new ArrayList<>());
+    }
+
     // Supprimer un joueur
     public void supprimerJoueur(int index) {
         List<Joueur> liste = new ArrayList<>(_joueurs.getValue());
@@ -104,6 +118,8 @@ public class SaisieJoueursViewModel extends AndroidViewModel {
 
         // Tout est bon → stocker les joueurs
         partie.setJoueurs(liste);
+        // Mémoriser le groupe : il sera proposé à la prochaine manche
+        com.example.docmystere.model.Session.get(getApplication()).definirJoueurs(liste);
         _partiePrete.setValue(true);
     }
 

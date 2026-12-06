@@ -138,6 +138,7 @@ public class ChoixNiveauQCMFragment extends Fragment {
     private void ouvrirDialogAvatar() {
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(R.layout.dialog_ajout_joueur);
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         dialog.getWindow().setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT

@@ -55,7 +55,7 @@ public class JoueurAdapter extends RecyclerView.Adapter<JoueurAdapter.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Joueur joueur = joueurs.get(position);
-        int couleur   = COULEURS[position % COULEURS.length];
+        int couleur   = com.example.docmystere.ui.common.Avatars.couleur(joueur.getNom());
 
         holder.tvNom.setText(joueur.getNom());
         holder.cardView.setCardBackgroundColor(couleur);
@@ -85,8 +85,10 @@ public class JoueurAdapter extends RecyclerView.Adapter<JoueurAdapter.ViewHolder
             );
 
             // Afficher le nom du joueur dans le message
+            ((TextView) dialog.findViewById(R.id.tv_titre_suppression))
+                    .setText("Retirer " + joueur.getNom() + " ?");
             TextView tvMessage = dialog.findViewById(R.id.tv_message_suppression);
-            tvMessage.setText("Retirer " + joueur.getNom() + " de la partie ?");
+            tvMessage.setText("Son score cumulé de la session sera oublié.");
 
             // Bouton annuler
             dialog.findViewById(R.id.btn_annuler_suppression)

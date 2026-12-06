@@ -1,154 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/bg_light">
+    android:background="@drawable/bg_dm_screen"
+    android:orientation="vertical"
+    android:padding="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingTop="40dp"
-        android:paddingBottom="32dp"
-        android:paddingHorizontal="20dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <!-- Bouton retour -->
-        <!--
         <ImageButton
             android:id="@+id/btn_retour"
-            android:layout_width="40dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:layout_marginBottom="0dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_revert" />
-            -->
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_dm_circle"
+            android:contentDescription="Retour"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dm_arrow_back"/>
 
-        <!-- Logo -->
-        <ImageView
-            android:layout_width="180dp"
-            android:layout_height="180dp"
-            android:src="@drawable/ic_logo_docmystere"
-            android:contentDescription="Logo DocMystère"
-            android:layout_marginBottom="20dp"/>
-
-        <!-- Titre -->
         <TextView
+            style="@style/DM.Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="Quel type de Mystère ?"
+            android:textSize="24sp"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_mascotte"
+        android:layout_width="120dp"
+        android:layout_height="132dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:src="@drawable/avd_detective"
+        android:importantForAccessibility="no"/>
+
+    <LinearLayout
+        android:id="@+id/btn_mystere"
+        style="@style/DM.ModeCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp">
+
+        <ImageView
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:src="@drawable/ic_role_mystere"
+            android:importantForAccessibility="no"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/DM.Text.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mystère"
+                android:textColor="@color/dm_ink"/>
+
+            <TextView
+                style="@style/DM.Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1 Doc Mystère sans diagnostic · 3 à 12 joueurs"/>
+        </LinearLayout>
+
+        <RadioButton
+            android:id="@+id/rb_mystere"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Quel type  de mystere ?"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#1a1a1a"
-            android:layout_marginBottom="20dp"/>
-
-        <!-- Mystère -->
-        <LinearLayout
-            android:id="@+id/btn_mystere"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_mode_button"
-            android:padding="24dp"
-            android:layout_marginBottom="16dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <RadioButton
-                android:id="@+id/rb_mystere"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="false"
-                android:clickable="false"
-                android:focusable="false"
-                android:layout_marginEnd="16dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mystère"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="#1a1a1a"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Un seul imposteur sans diagnostic."
-                    android:textSize="14sp"
-                    android:textColor="#666666"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Mystère & Mauvais Docteur -->
-        <LinearLayout
-            android:id="@+id/btn_mauvais_doc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_mode_button"
-            android:padding="24dp"
-            android:layout_marginBottom="32dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <RadioButton
-                android:id="@+id/rb_mauvais_doc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="false"
-                android:clickable="false"
-                android:focusable="false"
-                android:layout_marginEnd="16dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mystère &amp; Mauvais Docteur"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="#1a1a1a"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Un imposteur et un docteur avec un diagnostic erroné."
-                    android:textSize="14sp"
-                    android:textColor="#666666"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Bouton Suivant -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_suivant"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Suivant"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textAllCaps="false"
-            android:textColor="#1a1a1a"
-            android:backgroundTint="@color/secondary"
-            app:cornerRadius="30dp"
-            />
-
+            android:buttonTint="@color/dm_teal"
+            android:checked="false"
+            android:clickable="false"
+            android:focusable="false"/>
     </LinearLayout>
-</ScrollView>
+
+    <LinearLayout
+        android:id="@+id/btn_mauvais_doc"
+        style="@style/DM.ModeCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:layout_width="58dp"
+            android:layout_height="58dp">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_role_mystere"
+                android:importantForAccessibility="no"/>
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end|bottom"
+                android:src="@drawable/ic_role_mauvais"
+                android:importantForAccessibility="no"/>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/DM.Text.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mystère &amp; Mauvais Docteur"
+                android:textColor="@color/dm_ink"/>
+
+            <TextView
+                style="@style/DM.Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ 1 docteur au faux diagnostic · 4 à 12 joueurs"/>
+        </LinearLayout>
+
+        <RadioButton
+            android:id="@+id/rb_mauvais_doc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/dm_teal"
+            android:checked="false"
+            android:clickable="false"
+            android:focusable="false"/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_suivant"
+        style="@style/DM.Button"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="Suivant"
+        app:icon="@drawable/ic_dm_arrow_forward"
+        app:iconGravity="textEnd"/>
+</LinearLayout>

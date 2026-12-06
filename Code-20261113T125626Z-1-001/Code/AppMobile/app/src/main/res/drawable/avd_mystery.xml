@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Grand « ? » du Doc Mystère (SVG animé) :
+      - le point d'interrogation se balance et respire
+      - trois étincelles scintillent autour
+-->
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="220dp"
+            android:height="220dp"
+            android:viewportWidth="200"
+            android:viewportHeight="200">
+
+            <!-- Disque violet avec relief -->
+            <path android:fillColor="#3B2777"
+                android:pathData="M22,106 a78,78 0 1,0 156,0 a78,78 0 1,0 -156,0"/>
+            <path android:fillColor="#5B3FA8"
+                android:pathData="M22,98 a78,78 0 1,0 156,0 a78,78 0 1,0 -156,0"/>
+            <path android:fillColor="#6E51C0"
+                android:pathData="M38,98 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0"/>
+
+            <!-- Point d'interrogation -->
+            <group android:name="question" android:pivotX="100" android:pivotY="100">
+                <path
+                    android:strokeColor="#C98A16"
+                    android:strokeWidth="20"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M74,74 Q74,44 101,44 Q128,44 128,70 Q128,88 110,96 Q100,101 100,116 L100,122"/>
+                <path
+                    android:strokeColor="#F2B33D"
+                    android:strokeWidth="20"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M74,70 Q74,40 101,40 Q128,40 128,66 Q128,84 110,92 Q100,97 100,112 L100,118"/>
+                <path android:fillColor="#C98A16"
+                    android:pathData="M88,150 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
+                <path android:fillColor="#F2B33D"
+                    android:pathData="M88,146 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
+            </group>
+
+            <!-- Étincelles -->
+            <path android:name="etincelle1" android:fillColor="#FFFBF2"
+                android:pathData="M40,30 Q40,42 52,42 Q40,42 40,54 Q40,42 28,42 Q40,42 40,30 Z"/>
+            <path android:name="etincelle2" android:fillColor="#F2B33D"
+                android:pathData="M168,40 Q168,48 176,48 Q168,48 168,56 Q168,48 160,48 Q168,48 168,40 Z"/>
+            <path android:name="etincelle3" android:fillColor="#FFFBF2"
+                android:pathData="M170,150 Q170,162 182,162 Q170,162 170,174 Q170,162 158,162 Q170,162 170,150 Z"/>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="question">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="2400" android:repeatCount="infinite">
+                    <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="0"/>
+                        <keyframe android:fraction="0.25" android:value="-9"/>
+                        <keyframe android:fraction="0.5" android:value="0"/>
+                        <keyframe android:fraction="0.75" android:value="9"/>
+                        <keyframe android:fraction="1" android:value="0"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+                <objectAnimator android:duration="1200" android:repeatCount="infinite">
+                    <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="1"/>
+                        <keyframe android:fraction="0.5" android:value="1.08"/>
+                        <keyframe android:fraction="1" android:value="1"/>
+                    </propertyValuesHolder>
+                    <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                        <keyframe android:fraction="0" android:value="1"/>
+                        <keyframe android:fraction="0.5" android:value="1.08"/>
+                        <keyframe android:fraction="1" android:value="1"/>
+                    </propertyValuesHolder>
+                </objectAnimator>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="etincelle1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1600" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0"/>
+                    <keyframe android:fraction="0.5" android:value="1"/>
+                    <keyframe android:fraction="1" android:value="0"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="etincelle2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1300" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1"/>
+                    <keyframe android:fraction="0.5" android:value="0.1"/>
+                    <keyframe android:fraction="1" android:value="1"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="etincelle3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2000" android:repeatCount="infinite">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.2"/>
+                    <keyframe android:fraction="0.6" android:value="1"/>
+                    <keyframe android:fraction="1" android:value="0.2"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

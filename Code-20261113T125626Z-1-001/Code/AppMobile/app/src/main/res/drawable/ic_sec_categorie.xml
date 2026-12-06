@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Section Catégorie : étiquette bleu-vert -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#125C58" android:pathData="M6,10 L24,10 L44,30 L28,46 L6,26 Z"/>
+    <path android:fillColor="#1B7F7A" android:pathData="M6,6 L24,6 L44,26 L28,42 L6,22 Z"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M12,14 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+</vector>

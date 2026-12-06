@@ -20,10 +20,7 @@ import java.util.List;
 
 public class SpecialiteAdapter extends RecyclerView.Adapter<SpecialiteAdapter.ViewHolder> {
 
-    private static final int[] COULEURS = {
-            0xFF2ECC9A, 0xFF3498DB, 0xFF27AE60, 0xFF8E44AD,
-            0xFFE67E22, 0xFFE74C3C, 0xFF16A085, 0xFF2980B9,
-    };
+    private static final int[] COULEURS = com.example.docmystere.ui.common.Tuiles.COULEURS;
 
     public interface OnSpecialiteClick {
         void onClick(SpecialiteEntity specialite);
@@ -52,10 +49,11 @@ public class SpecialiteAdapter extends RecyclerView.Adapter<SpecialiteAdapter.Vi
 
         holder.tvNom.setText(sp.nom);
 
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(couleur);
-        drawable.setCornerRadius(50f);
-        holder.itemView.setBackground(drawable);
+        holder.itemView.setBackground(com.example.docmystere.ui.common.Tuiles.fond(
+                holder.itemView.getContext(), couleur, 24));
+        com.example.docmystere.ui.common.Anim.effetAppui(holder.itemView);
+        if (holder.getBindingAdapterPosition() < 12 && !holder.itemView.isAttachedToWindow())
+            com.example.docmystere.ui.common.Anim.popIn(holder.itemView, 60L * position);
         holder.itemView.setOnClickListener(v -> listener.onClick(sp));
 
         if (sp.icone != null) {

@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'un joueur inscrit : avatar sur fond pastel + nom -->
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card_joueur"
     android:layout_width="match_parent"
-    android:layout_height="150dp"
-    android:layout_margin="0dp"
+    android:layout_height="146dp"
     app:cardCornerRadius="24dp"
     app:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center">
+        android:gravity="center"
+        android:orientation="vertical">
 
-        <!-- Avatar du joueur -->
         <ImageView
             android:id="@+id/iv_joueur_avatar"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
             android:scaleType="centerCrop"/>
 
-        <!-- Nom du joueur en bas de la card -->
         <TextView
             android:id="@+id/tv_joueur_nom"
+            style="@style/DM.Text.Heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="joueur"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="#333333"
+            android:background="#E6FFFBF2"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="8dp"
             android:paddingVertical="8dp"
-            android:background="#00000015"/>
-
+            android:text="joueur"
+            android:textColor="@color/dm_ink"
+            android:textSize="16sp"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

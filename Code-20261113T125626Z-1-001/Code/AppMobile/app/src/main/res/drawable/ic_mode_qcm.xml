@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QCM : presse-papiers avec cases cochées -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <path android:fillColor="#7A4F24" android:pathData="M28,18 L92,18 Q100,18 100,26 L100,106 Q100,114 92,114 L28,114 Q20,114 20,106 L20,26 Q20,18 28,18 Z"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M30,28 L90,28 L90,104 L30,104 Z"/>
+    <path android:fillColor="#F2B33D" android:strokeColor="#C98A16" android:strokeWidth="2.5"
+        android:pathData="M46,10 L74,10 Q78,10 78,14 L78,24 Q78,28 74,28 L46,28 Q42,28 42,24 L42,14 Q42,10 46,10 Z"/>
+    <path android:fillColor="#1B7F7A" android:pathData="M36,40 L50,40 L50,54 L36,54 Z M36,62 L50,62 L50,76 L36,76 Z"/>
+    <path android:strokeColor="#1B7F7A" android:strokeWidth="2.5" android:fillColor="#00000000" android:pathData="M37,85 L49,85 L49,97 L37,97 Z"/>
+    <path android:strokeColor="#FFFBF2" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M39,47 L42.5,50.5 L48,44 M39,69 L42.5,72.5 L48,66"/>
+    <path android:strokeColor="#DCCAA2" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M56,47 L82,47 M56,69 L78,69 M56,91 L80,91"/>
+</vector>

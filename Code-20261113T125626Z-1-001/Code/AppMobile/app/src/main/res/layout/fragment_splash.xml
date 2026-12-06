@@ -1,17 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<!-- Splash animé : logo, nom du jeu, tracé ECG et mascotte -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="#000000">
+    android:background="@drawable/bg_dm_screen">
 
     <ImageView
+        android:id="@+id/iv_deco"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/accueil"
-        android:scaleType="fitXY"
-        android:contentDescription="Logo DocMystère"/>
+        android:alpha="0.45"
+        android:scaleType="centerCrop"
+        android:src="@drawable/avd_deco_flottante"
+        android:importantForAccessibility="no"/>
 
-</LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <ImageView
+            android:id="@+id/iv_logo"
+            android:layout_width="170dp"
+            android:layout_height="170dp"
+            android:src="@drawable/ic_logo_docmystere"
+            android:contentDescription="Logo DocMystère"/>
+
+        <TextView
+            android:id="@+id/tv_titre"
+            style="@style/DM.Text.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="DocMystère"
+            android:textColor="@color/dm_teal"
+            android:textSize="48sp"/>
+
+        <TextView
+            android:id="@+id/tv_sous_titre"
+            style="@style/DM.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Qui cache le diagnostic ?"
+            android:textColor="@color/dm_ink_soft"
+            android:textSize="17sp"/>
+
+        <ImageView
+            android:id="@+id/iv_ecg"
+            android:layout_width="260dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:src="@drawable/avd_ecg"
+            android:importantForAccessibility="no"/>
+
+        <ImageView
+            android:id="@+id/iv_mascotte"
+            android:layout_width="140dp"
+            android:layout_height="154dp"
+            android:layout_marginTop="18dp"
+            android:src="@drawable/avd_detective"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cerveau moutarde (mode solo / section Définition) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <path android:fillColor="#C98A16"
+        android:pathData="M20,53 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M40,43 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M62,53 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 M18,75 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 M36,77 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M64,75 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"/>
+    <path android:fillColor="#F2B33D"
+        android:pathData="M20,49 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M40,39 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M62,49 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 M18,71 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 M36,73 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M64,71 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"/>
+    <path android:strokeColor="#C98A16" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M42,40 Q52,46 44,58 M62,26 Q72,36 62,46 M86,46 Q74,56 84,68 M50,74 Q60,64 70,76 M30,64 Q38,70 34,82"/>
+    <path android:fillColor="#F7C948" android:fillAlpha="0.9" android:pathData="M46,28 Q54,22 62,24 Q54,28 50,34 Z"/>
+</vector>

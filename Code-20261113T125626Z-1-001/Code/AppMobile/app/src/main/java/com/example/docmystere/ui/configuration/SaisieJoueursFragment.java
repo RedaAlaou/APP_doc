@@ -21,6 +21,9 @@ import com.example.docmystere.data.local.entity.CarteEntity;
 import com.example.docmystere.injection.ViewModelFactory;
 import com.example.docmystere.model.CartePathologie;
 import com.example.docmystere.model.PartieEnCours;
+import com.example.docmystere.model.Session;
+import com.example.docmystere.ui.common.Anim;
+import com.example.docmystere.ui.common.Dialogues;
 import com.example.docmystere.ui.MainActivity;
 import com.example.docmystere.ui.jeu.AttributionRoleFragment;
 import com.example.docmystere.ui.jeu.ReglesJeuFragment;
@@ -56,6 +59,8 @@ public class SaisieJoueursFragment extends Fragment {
     // Règles dynamiques selon le mode
     private int    minJoueurs;
     private String modeChoisi;
+    private String specialiteNom;
+    private Session session;
 
     public static SaisieJoueursFragment newInstance(int specialiteId, String specialiteNom) {
         SaisieJoueursFragment f = new SaisieJoueursFragment();
@@ -94,16 +99,37 @@ public class SaisieJoueursFragment extends Fragment {
         // Définir le minimum selon le mode
         if ("ModeMystereEtMauvaisDoc".equals(modeChoisi)) {
             minJoueurs = MIN_MYSTERE_MAUVAIS_DOCTEUR;
-            binding.tvMode.setText("Mode : Mystère & Mauvais Docteur");
-            binding.tvRegleJoueurs.setText("Entre " + minJoueurs + " et " + MAX_JOUEURS + " joueurs");
+            binding.tvMode.setText("Mystère + Mauvais Doc");
         } else {
             minJoueurs = MIN_MYSTERE;
-            binding.tvMode.setText("Mode : Mystère");
-            binding.tvRegleJoueurs.setText("Entre " + minJoueurs + " et " + MAX_JOUEURS + " joueurs");
+            binding.tvMode.setText("Mystère");
         }
+        binding.tvRegleJoueurs.setText("Entre " + minJoueurs + " et " + MAX_JOUEURS + " joueurs");
+        specialiteNom = getArguments() != null
+                ? getArguments().getString(ARG_SPECIALITE_NOM, "") : "";
+        binding.tvChapitre.setText(specialiteNom);
 
         viewModel = new androidx.lifecycle.ViewModelProvider(this, factory)
                 .get(SaisieJoueursViewModel.class);
+
+        // Session : on reprend les joueurs de la manche précédente
+        session = Session.get(requireContext());
+        if (session.estActive()) viewModel.preremplir(session.versJoueurs());
+        afficherSession();
+        binding.btnNouvelleSession.setOnClickListener(v ->
+                Dialogues.confirmer(requireContext(),
+                        "Nouveau groupe ?",
+                        "Les joueurs et les scores cumulés seront remis à zéro. "
+                                + "Les parties déjà enregistrées pour la thèse sont conservées.",
+                        "Remettre à zéro",
+                        () -> {
+                            session.nouvelleSession();
+                            viewModel.viderJoueurs();
+                            afficherSession();
+                        }));
+
+        Anim.effetAppui(binding.btnAjouter, binding.btnCommencer);
+        binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
 
         // RecyclerView grille 2 colonnes
         binding.rvJoueurs.setLayoutManager(new GridLayoutManager(requireContext(), 2));
@@ -135,7 +161,9 @@ public class SaisieJoueursFragment extends Fragment {
             // Bouton commencer actif seulement si min atteint et max non dépassé
             boolean peutCommencer = nb >= minJoueurs && nb <= MAX_JOUEURS;
             binding.btnCommencer.setEnabled(peutCommencer);
-            binding.btnCommencer.setText("Voir les règles (" + nb + "/" + MAX_JOUEURS + ")");
+            binding.btnCommencer.setText(session.getManchesJouees() == 0
+                    ? "Voir les règles · " + nb + " joueurs"
+                    : "Lancer la manche " + session.getMancheCourante() + " · " + nb + " joueurs");
 
             // Masquer le bouton ajouter si max atteint
             binding.btnAjouter.setVisibility(nb >= MAX_JOUEURS ? View.GONE : View.VISIBLE);
@@ -144,7 +172,7 @@ public class SaisieJoueursFragment extends Fragment {
             int manquants = minJoueurs - nb;
             if (manquants > 0) {
                 binding.tvMinInfo.setVisibility(View.VISIBLE);
-                binding.tvMinInfo.setText("Encore " + manquants + " joueur(s) requis");
+                binding.tvMinInfo.setText("Encore " + manquants + (manquants > 1 ? " joueurs" : " joueur"));
             } else {
                 binding.tvMinInfo.setVisibility(View.GONE);
             }
@@ -161,8 +189,6 @@ public class SaisieJoueursFragment extends Fragment {
 
         // Bouton commencer → charger carte et démarrer
         binding.btnCommencer.setOnClickListener(v -> chargerCarteEtDemarrer());
-
-        //binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
     }
 
     /**
@@ -172,6 +198,7 @@ public class SaisieJoueursFragment extends Fragment {
     private void ouvrirDialogAjout() {
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(R.layout.dialog_ajout_joueur);
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         dialog.getWindow().setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -226,6 +253,14 @@ public class SaisieJoueursFragment extends Fragment {
             if (cartes != null && !cartes.isEmpty()) {
                 // Mélanger les cartes pour éviter toujours la même
                 Collections.shuffle(cartes);
+                // Dans une session, éviter de rejouer une carte déjà tombée
+                List<Integer> dejaJouees = session.getCartesJouees();
+                for (int i = 0; i < cartes.size(); i++) {
+                    if (!dejaJouees.contains(cartes.get(i).id)) {
+                        Collections.swap(cartes, 0, i);
+                        break;
+                    }
+                }
                 CartePathologie carte = CartePathologie.fromEntity(cartes.get(0));
                 PartieEnCours.getInstance().setCarte(carte);
             }
@@ -233,15 +268,31 @@ public class SaisieJoueursFragment extends Fragment {
             requireActivity().runOnUiThread(() -> viewModel.validerEtLancer());
         });
     }
+    /** Bandeau « Manche N · mêmes joueurs » quand une session est en cours. */
+    private void afficherSession() {
+        if (session.getManchesJouees() > 0 && session.estActive()) {
+            binding.layoutSession.setVisibility(View.VISIBLE);
+            binding.tvSession.setText("Manche " + session.getMancheCourante() + " · mêmes joueurs");
+            binding.tvTitreJoueurs.setText("Nouvelle manche");
+        } else {
+            binding.layoutSession.setVisibility(View.GONE);
+            binding.tvTitreJoueurs.setText("Les joueurs");
+        }
+    }
+
     @Override
     public void onStart() {
         super.onStart();
         viewModel.partiePrete.observe(getViewLifecycleOwner(), prete -> {
             if (Boolean.TRUE.equals(prete)) {
-                PartieEnCours.getInstance().demarrer();
-                // ✅ Règles du jeu avant de lancer la partie
-                ((MainActivity) requireActivity())
-                        .replaceFragment(new ReglesJeuFragment(), false);
+                PartieEnCours partie = PartieEnCours.getInstance();
+                partie.setSpecialite(specialiteId, specialiteNom);
+                partie.demarrer();
+                // Première manche : règles du jeu. Manches suivantes : on joue directement.
+                Fragment suivant = session.getManchesJouees() == 0
+                        ? new ReglesJeuFragment()
+                        : new AttributionRoleFragment();
+                ((MainActivity) requireActivity()).replaceFragment(suivant, false);
             }
         });
     }

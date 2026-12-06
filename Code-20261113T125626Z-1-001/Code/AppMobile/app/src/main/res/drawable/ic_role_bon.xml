@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge Bon Docteur : stéthoscope sur disque vert -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#1F7550" android:pathData="M8,51 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:fillColor="#2E9E6E" android:pathData="M8,47 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:strokeColor="#FFFBF2" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M32,24 L32,42 Q32,57 44,57 Q56,57 56,42 L56,24"/>
+    <path android:strokeColor="#FFFBF2" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M44,57 L44,64 Q44,74 55,74 Q66,74 66,64 L66,59"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M58,52 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"/>
+    <path android:fillColor="#2E9E6E" android:pathData="M62.5,52 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M28,22 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M52,22 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+</vector>

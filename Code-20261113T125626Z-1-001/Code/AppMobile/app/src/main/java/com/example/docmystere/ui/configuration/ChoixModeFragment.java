@@ -41,10 +41,19 @@ public class ChoixModeFragment extends Fragment {
                 .get(AccueilViewModel.class);
 
         // Clic sur la carte Mystère
+        com.example.docmystere.ui.common.Anim.demarrerAvd(binding.ivMascotte);
+        com.example.docmystere.ui.common.Anim.popIn(binding.ivMascotte, 0);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.btnMystere, 120);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.btnMauvaisDoc, 200);
+        com.example.docmystere.ui.common.Anim.effetAppui(binding.btnMystere, binding.btnMauvaisDoc, binding.btnSuivant);
+        binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
+
         binding.btnMystere.setOnClickListener(v -> {
             modeChoisi = "ModeMystere";
             binding.rbMystere.setChecked(true);
             binding.rbMauvaisDoc.setChecked(false);
+            binding.btnMystere.setBackgroundResource(com.docmystere.R.drawable.bg_dm_card_selected);
+            binding.btnMauvaisDoc.setBackgroundResource(com.docmystere.R.drawable.bg_dm_card_pressable);
         });
 
         // Clic sur la carte Mystère & Mauvais Docteur
@@ -52,6 +61,8 @@ public class ChoixModeFragment extends Fragment {
             modeChoisi = "ModeMystereEtMauvaisDoc";
             binding.rbMauvaisDoc.setChecked(true);
             binding.rbMystere.setChecked(false);
+            binding.btnMauvaisDoc.setBackgroundResource(com.docmystere.R.drawable.bg_dm_card_selected);
+            binding.btnMystere.setBackgroundResource(com.docmystere.R.drawable.bg_dm_card_pressable);
         });
 
         // Bouton Suivant

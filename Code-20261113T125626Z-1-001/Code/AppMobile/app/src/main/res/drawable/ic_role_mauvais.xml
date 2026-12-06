@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge Mauvais Docteur : masque de bluff + alerte -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#A93A30" android:pathData="M8,51 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:fillColor="#E0574A" android:pathData="M8,47 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0"/>
+    <path android:fillColor="#FFFBF2"
+        android:pathData="M22,38 Q48,26 74,38 Q75,58 62,64 Q53,68 48,59 Q43,68 34,64 Q21,58 22,38 Z"/>
+    <path android:fillColor="#E0574A" android:pathData="M31,46 Q37,40 43,46 Q37,51 31,46 Z M53,46 Q59,40 65,46 Q59,51 53,46 Z"/>
+    <path android:fillColor="#F2B33D" android:strokeColor="#A93A30" android:strokeWidth="3"
+        android:pathData="M60,22 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
+    <path android:strokeColor="#24244A" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M72,15 L72,24"/>
+    <path android:fillColor="#24244A" android:pathData="M69.6,29.5 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0"/>
+</vector>

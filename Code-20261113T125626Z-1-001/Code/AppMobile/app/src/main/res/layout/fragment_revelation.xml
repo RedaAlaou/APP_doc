@@ -1,77 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fragment révélation — fond sombre, même style que phase questions et vote -->
-<LinearLayout
+<!-- Révélation du rôle de l'éliminé -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="#0d0d1a"
-    android:padding="32dp">
+    android:background="@drawable/bg_dm_screen">
 
-    <!-- Icône résultat : ✓ vert ou ✗ rouge -->
-    <TextView
-        android:id="@+id/tv_icone_resultat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="✓"
-        android:textSize="80sp"
-        android:textColor="#2ECC71"
-        android:layout_marginBottom="16dp"/>
+    <ImageView
+        android:id="@+id/iv_rayons"
+        android:layout_width="620dp"
+        android:layout_height="620dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="-170dp"
+        android:alpha="0.16"
+        android:src="@drawable/ic_sunburst"
+        android:importantForAccessibility="no"/>
 
-    <!-- Titre BON CHOIX / MAUVAIS VOTE -->
-    <TextView
-        android:id="@+id/tv_titre_revelation"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BON CHOIX !"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="#F4A622"
-        android:layout_marginBottom="24dp"/>
-
-    <!-- Rôle de l'éliminé -->
-    <TextView
-        android:id="@+id/tv_role"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.4"
-        android:layout_marginBottom="20dp"/>
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-    <!-- Message explicatif -->
-    <TextView
-        android:id="@+id/tv_message"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textColor="#AAAAAA"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.5"
-        android:layout_marginBottom="48dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-    <!-- Espace flexible pour pousser le bouton en bas -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
+            <ImageView
+                android:id="@+id/iv_resultat"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginTop="24dp"
+                android:src="@drawable/avd_check"
+                android:importantForAccessibility="no"/>
 
-    <!-- Bouton continuer orange arrondi -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_continuer"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Continuer"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:textColor="#1a1a2e"
-        app:backgroundTint="#F4A622"
-        app:cornerRadius="30dp"
-        android:layout_marginBottom="24dp"/>
+            <!-- Conservé pour compatibilité, remplacé par iv_resultat -->
+            <TextView
+                android:id="@+id/tv_icone_resultat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"/>
 
-</LinearLayout>
+            <TextView
+                android:id="@+id/tv_titre_revelation"
+                style="@style/DM.Text.Display"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Bon choix !"
+                android:textSize="40sp"/>
+
+            <!-- Carte : qui a été éliminé et son rôle -->
+            <LinearLayout
+                android:id="@+id/layout_elimine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_dm_card"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="23dp">
+
+                <ImageView
+                    android:id="@+id/iv_badge_role"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/ic_role_mystere"
+                    android:importantForAccessibility="no"/>
+
+                <TextView
+                    android:id="@+id/tv_role"
+                    style="@style/DM.Text.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/dm_ink"
+                    android:textSize="20sp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_message"
+                style="@style/DM.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_dm_panel"
+                android:gravity="center"
+                android:padding="16dp"
+                android:textColor="@color/dm_ink_soft"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="20dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_continuer"
+                style="@style/DM.Button"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:text="Continuer"/>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

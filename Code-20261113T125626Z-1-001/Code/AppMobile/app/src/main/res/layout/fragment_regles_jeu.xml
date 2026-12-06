@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0d0d1a">
+    android:background="@drawable/bg_dm_screen">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +24,7 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:src="@drawable/ic_logo_docmystere"
-                android:background="@drawable/bg_circle_noir"
+                android:background="@android:color/transparent"
                 android:padding="4dp"
                 android:layout_marginEnd="10dp"
                 android:contentDescription="@string/app_name"/>
@@ -36,7 +36,7 @@
                 android:text="@string/regles_titre_page"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textColor="#F4A622"/>
+                android:textColor="@color/dm_teal"/>
 
             <ImageButton
                 android:id="@+id/btn_audio_langue"
@@ -55,7 +55,7 @@
             android:text="@string/regles_sous_titre"
             android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="#AAAAAA"
+            android:textColor="@color/dm_ink_soft"
             android:layout_marginBottom="20dp"/>
 
         <TextView
@@ -64,7 +64,7 @@
             android:text="@string/regles_titre_mode"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/dm_ink"
             android:layout_marginBottom="20dp"/>
 
         <!-- OBJECTIF -->
@@ -78,16 +78,16 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_objectif" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_objectif" android:textSize="14sp" android:textColor="#F4A622" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_objectif" android:textSize="14sp" android:textColor="@color/dm_teal" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F4A622" android:alpha="0.3" android:layout_marginBottom="10dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dm_teal" android:alpha="0.3" android:layout_marginBottom="10dp"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/regles_texte_objectif"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:textColor="#DDDDDD"
+                android:textColor="@color/dm_ink"
                 android:lineSpacingMultiplier="1.5"/>
         </LinearLayout>
 
@@ -102,16 +102,16 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_roles" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_roles" android:textSize="14sp" android:textColor="#F4A622" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_roles" android:textSize="14sp" android:textColor="@color/dm_teal" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F4A622" android:alpha="0.3" android:layout_marginBottom="14dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dm_teal" android:alpha="0.3" android:layout_marginBottom="14dp"/>
 
             <!-- Médecin -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="14dp">
                 <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_medecin" android:background="@drawable/bg_role_card" android:padding="6dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_medecin" android:textColor="#2ECC9A" android:textSize="14sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_medecin_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold" android:lineSpacingMultiplier="1.4"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_medecin" android:textColor="@color/role_bon" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_medecin_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:lineSpacingMultiplier="1.4"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -119,8 +119,8 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="14dp">
                 <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_imposteur" android:background="@drawable/bg_role_card" android:padding="6dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_doc_mystere" android:textColor="#F4A622" android:textSize="14sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_doc_mystere_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold" android:lineSpacingMultiplier="1.4"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_doc_mystere" android:textColor="@color/role_mystere" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_doc_mystere_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:lineSpacingMultiplier="1.4"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -128,8 +128,8 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                 <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_mauvais_doc" android:background="@drawable/bg_role_card" android:padding="6dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_mauvais_doc" android:textColor="#ff6b6b" android:textSize="14sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_mauvais_doc_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold" android:lineSpacingMultiplier="1.4"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_mauvais_doc" android:textColor="@color/role_mauvais" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_role_mauvais_doc_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:lineSpacingMultiplier="1.4"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -146,9 +146,9 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_deroulement" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_deroulement" android:textSize="14sp" android:textColor="#F4A622" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_deroulement" android:textSize="14sp" android:textColor="@color/dm_teal" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F4A622" android:alpha="0.3" android:layout_marginBottom="14dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dm_teal" android:alpha="0.3" android:layout_marginBottom="14dp"/>
 
             <LinearLayout
                 android:id="@+id/ll_etapes"
@@ -169,16 +169,16 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_questions_regles" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_questions" android:textSize="14sp" android:textColor="#F4A622" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_questions" android:textSize="14sp" android:textColor="@color/dm_teal" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F4A622" android:alpha="0.3" android:layout_marginBottom="10dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dm_teal" android:alpha="0.3" android:layout_marginBottom="10dp"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/regles_texte_questions"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:textColor="#DDDDDD"
+                android:textColor="@color/dm_ink"
                 android:lineSpacingMultiplier="1.5"/>
         </LinearLayout>
 
@@ -193,16 +193,16 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_victoire" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_victoire" android:textSize="14sp" android:textColor="#2ECC9A" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_victoire" android:textSize="14sp" android:textColor="@color/role_bon" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2ECC9A" android:alpha="0.3" android:layout_marginBottom="14dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/role_bon" android:alpha="0.3" android:layout_marginBottom="14dp"/>
 
             <!-- Médecins -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
                 <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_medecin" android:background="@drawable/bg_role_card" android:padding="5dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_medecins" android:textColor="#2ECC9A" android:textSize="13sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_medecins_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_medecins" android:textColor="@color/role_bon" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_medecins_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -210,8 +210,8 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
                 <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_imposteur" android:background="@drawable/bg_role_card" android:padding="5dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_doc" android:textColor="#F4A622" android:textSize="13sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_doc_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_doc" android:textColor="@color/role_mystere" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_doc_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -219,8 +219,8 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                 <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_mauvais_doc" android:background="@drawable/bg_role_card" android:padding="5dp" android:layout_marginEnd="12dp"/>
                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_mauvais" android:textColor="#ff6b6b" android:textSize="13sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_mauvais_desc" android:textColor="#DDDDDD" android:textSize="12sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_mauvais" android:textColor="@color/role_mauvais" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_victoire_mauvais_desc" android:textColor="@color/dm_ink" android:textSize="12sp" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -237,16 +237,16 @@
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_scores" android:layout_marginEnd="8dp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_scores" android:textSize="14sp" android:textColor="#F4A622" android:textAllCaps="true" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/regles_section_scores" android:textSize="14sp" android:textColor="@color/dm_teal" android:textAllCaps="true" android:textStyle="bold"/>
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F4A622" android:alpha="0.3" android:layout_marginBottom="10dp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dm_teal" android:alpha="0.3" android:layout_marginBottom="10dp"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/regles_texte_scores"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:textColor="#DDDDDD"
+                android:textColor="@color/dm_ink"
                 android:lineSpacingMultiplier="1.5"/>
 
         </LinearLayout>
@@ -260,8 +260,8 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:textAllCaps="false"
-            android:textColor="#1a1a2e"
-            app:backgroundTint="#F4A622"
+            android:textColor="@color/blanc"
+            app:backgroundTint="@color/dm_teal"
             app:cornerRadius="30dp"
             android:layout_marginBottom="24dp"/>
 

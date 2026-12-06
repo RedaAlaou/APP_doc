@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastille arrondie : la couleur est appliquée par backgroundTint -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/dm_teal"/>
+    <corners android:radius="100dp"/>
+</shape>

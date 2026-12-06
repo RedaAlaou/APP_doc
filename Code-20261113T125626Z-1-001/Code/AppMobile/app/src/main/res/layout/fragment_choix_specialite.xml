@@ -3,62 +3,60 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#6C3FAA">
+    android:background="@drawable/bg_dm_screen"
+    android:orientation="vertical">
 
-    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingTop="32dp"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="0dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="20dp">
 
-        <!--
         <ImageButton
             android:id="@+id/btn_retour"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:layout_gravity="start"
-            android:layout_marginBottom="8dp"/>
-            -->
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_dm_circle"
+            android:contentDescription="Retour"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dm_arrow_back"/>
 
-        <!-- Logo DocMystère -->
-        <ImageView
-            android:layout_width="130dp"
-            android:layout_height="130dp"
-            android:src="@drawable/ic_logo_docmystere"
-            android:layout_marginBottom="12dp"/>
-
-        <TextView
-            android:id="@+id/tv_titre"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Choisissez une spécialité"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"/>
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_sous_titre"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="#DDDDDD"
-            android:layout_marginTop="4dp"/>
+            <TextView
+                android:id="@+id/tv_titre"
+                style="@style/DM.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choisis un chapitre"
+                android:textSize="24sp"/>
+
+            <TextView
+                android:id="@+id/tv_sous_titre"
+                style="@style/DM.Text.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_dm_chip"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:textSize="12sp"/>
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- Grille spécialités -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_specialites"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
-        android:clipToPadding="false"/>
-
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="20dp"/>
 </LinearLayout>

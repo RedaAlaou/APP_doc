@@ -150,48 +150,48 @@ public class ChoixReponseAdapter extends RecyclerView.Adapter<ChoixReponseAdapte
         switch (etat) {
             case SELECTIONNE:
                 // Bleu sombre — sélectionné avant validation
-                bgItem      = Color.parseColor("#1a2a4a");
-                bgLettre    = Color.parseColor("#3498DB");
+                bgItem      = Color.parseColor("#E3F1EF");
+                bgLettre    = Color.parseColor("#1B7F7A");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#3498DB");
+                borderColor = Color.parseColor("#1B7F7A");
                 break;
 
             case CORRECT:
                 // Vert sombre — bonne réponse cliquée
-                bgItem      = Color.parseColor("#1a3a2a");
-                bgLettre    = Color.parseColor("#2ECC9A");
+                bgItem      = Color.parseColor("#E2F4EA");
+                bgLettre    = Color.parseColor("#2E9E6E");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#2ECC9A");
+                borderColor = Color.parseColor("#2E9E6E");
                 symbole     = "✓";
                 showEtat    = true;
                 break;
 
             case MAUVAIS:
                 // Rouge sombre — mauvaise réponse cliquée
-                bgItem      = Color.parseColor("#3a1a1a");
-                bgLettre    = Color.parseColor("#E74C3C");
+                bgItem      = Color.parseColor("#FBE4E1");
+                bgLettre    = Color.parseColor("#E0574A");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#E74C3C");
+                borderColor = Color.parseColor("#E0574A");
                 symbole     = "✗";
                 showEtat    = true;
                 break;
 
             case CORRECT_MANQUE:
                 // Vert sombre — bonne réponse non cliquée (correction)
-                bgItem      = Color.parseColor("#1a3a2a");
-                bgLettre    = Color.parseColor("#2ECC9A");
+                bgItem      = Color.parseColor("#E2F4EA");
+                bgLettre    = Color.parseColor("#2E9E6E");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#2ECC9A");
+                borderColor = Color.parseColor("#2E9E6E");
                 symbole     = "✓";
                 showEtat    = true;
                 break;
 
             default: // NORMAL
                 // Fond sombre avec bordure dorée
-                bgItem      = Color.parseColor("#1a1a2e");
-                bgLettre    = Color.parseColor("#2a2a4a");
-                txtLettre   = Color.parseColor("#F4A622");
-                borderColor = Color.parseColor("#F4A622");
+                bgItem      = Color.parseColor("#FFFBF2");
+                bgLettre    = Color.parseColor("#EFE3C6");
+                txtLettre   = Color.parseColor("#1B7F7A");
+                borderColor = Color.parseColor("#DCCAA2");
                 break;
         }
 
@@ -214,8 +214,8 @@ public class ChoixReponseAdapter extends RecyclerView.Adapter<ChoixReponseAdapte
         holder.tvEtat.setText(symbole);
         holder.tvEtat.setTextColor(
                 etat == Etat.MAUVAIS
-                        ? Color.parseColor("#E74C3C")
-                        : Color.parseColor("#2ECC9A")
+                        ? Color.parseColor("#E0574A")
+                        : Color.parseColor("#2E9E6E")
         );
 
         // Clic — désactivé si la question est terminée

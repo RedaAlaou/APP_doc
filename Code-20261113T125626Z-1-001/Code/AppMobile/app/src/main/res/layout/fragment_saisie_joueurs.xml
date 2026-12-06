@@ -1,114 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@drawable/bg_dm_screen"
+    android:orientation="vertical">
 
-    <!-- Header -->
+    <!-- En-tête -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingTop="24dp"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="8dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp">
 
-        <!-- Logo -->
-        <ImageView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/ic_logo_docmystere"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"/>
+        <ImageButton
+            android:id="@+id/btn_retour"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_dm_circle"
+            android:contentDescription="Retour"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_dm_arrow_back"/>
 
-        <!-- Badge mode de jeu -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_titre_joueurs"
+                style="@style/DM.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Les joueurs"
+                android:textSize="26sp"/>
+
+            <TextView
+                android:id="@+id/tv_chapitre"
+                style="@style/DM.Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                tools:text="Chirurgie viscérale"/>
+        </LinearLayout>
+
         <TextView
             android:id="@+id/tv_mode"
+            style="@style/DM.Text.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mode : Mystère"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_badge_mode"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="6dp"
-            android:layout_marginBottom="6dp"/>
-
-        <!-- Règle joueurs -->
-        <TextView
-            android:id="@+id/tv_regle_joueurs"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Entre 3 et 12 joueurs"
-            android:textSize="12sp"
-            android:textColor="#888888"
-            android:layout_marginBottom="5dp"/>
-
-        <!-- Bouton Ajouter un participant -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_ajouter"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Ajouter un participant  +"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:textAllCaps="false"
-            app:backgroundTint="@color/secondary"
-            app:cornerRadius="20dp"
-            android:layout_marginBottom="5dp"/>
-
-        <!-- Message minimum joueurs requis -->
-        <TextView
-            android:id="@+id/tv_min_info"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Encore 3 joueur(s) requis"
-            android:textSize="12sp"
-            android:textColor="#E74C3C"
-            android:visibility="visible"
-            android:layout_marginBottom="4dp"/>
-
-        <!-- Label participants -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="les participants"
-            android:textSize="13sp"
-            android:textColor="#999999"
-            android:layout_marginBottom="8dp"/>
-
+            android:background="@drawable/bg_dm_chip"
+            android:backgroundTint="@color/role_mystere"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:text="Mystère"
+            android:textSize="11sp"/>
     </LinearLayout>
 
-    <!-- Grille des joueurs ajoutés -->
+    <!-- Session : manche N avec les mêmes joueurs -->
+    <LinearLayout
+        android:id="@+id/layout_session"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_dm_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="13dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_dm_replay"
+            android:importantForAccessibility="no"/>
+
+        <TextView
+            android:id="@+id/tv_session"
+            style="@style/DM.Text.Body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/dm_paper"
+            tools:text="Manche 3 · mêmes joueurs"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_nouvelle_session"
+            style="@style/DM.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nouveau groupe"
+            android:textColor="@color/dm_mustard"/>
+    </LinearLayout>
+
+    <!-- Règle + compteur -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_regle_joueurs"
+            style="@style/DM.Text.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Entre 3 et 12 joueurs"/>
+
+        <TextView
+            android:id="@+id/tv_min_info"
+            style="@style/DM.Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="Encore 3 joueur(s) requis"
+            android:textColor="@color/dm_coral"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="2dp"
+        android:text="Appui long sur un joueur pour le retirer"
+        android:textColor="@color/dm_ink_faint"
+        android:textSize="12sp"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_joueurs"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:paddingHorizontal="8dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="14dp"
         android:paddingTop="8dp"
-        android:paddingBottom="8dp"
-        android:clipToPadding="false"/>
+        android:paddingBottom="8dp"/>
 
-    <!-- Bouton Commencer -->
+    <!-- Actions -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_ajouter"
+        style="@style/DM.Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="Ajouter un joueur"
+        app:icon="@drawable/ic_dm_add"/>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_commencer"
+        style="@style/DM.Button"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Voir les règles du jeu"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:textAllCaps="false"
-        app:backgroundTint="@color/secondary"
-        app:cornerRadius="30dp"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="24dp"
-        android:enabled="false"/>
-
+        android:layout_height="64dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="20dp"
+        android:enabled="false"
+        android:text="Commencer"
+        app:icon="@drawable/ic_dm_play"/>
 </LinearLayout>

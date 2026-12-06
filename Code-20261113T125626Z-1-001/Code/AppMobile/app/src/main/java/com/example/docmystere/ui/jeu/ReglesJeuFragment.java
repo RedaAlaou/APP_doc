@@ -129,14 +129,14 @@ public class ReglesJeuFragment extends Fragment {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(dpToPx(24), dpToPx(24), dpToPx(24), dpToPx(24));
         GradientDrawable bgDialog = new GradientDrawable();
-        bgDialog.setColor(Color.parseColor("#1e1e3a"));
+        bgDialog.setColor(Color.parseColor("#FFFBF2"));
         bgDialog.setCornerRadius(dpToPx(20));
-        bgDialog.setStroke(dpToPx(1), Color.parseColor("#F4A622"));
+        bgDialog.setStroke(dpToPx(1), Color.parseColor("#DCCAA2"));
         container.setBackground(bgDialog);
 
         TextView titre = new TextView(requireContext());
         titre.setText(getString(R.string.regles_audio_dialog_titre));
-        titre.setTextColor(Color.parseColor("#F4A622"));
+        titre.setTextColor(Color.parseColor("#1B7F7A"));
         titre.setTextSize(15f);
         titre.setTypeface(null, Typeface.BOLD);
         titre.setGravity(Gravity.CENTER);
@@ -147,7 +147,7 @@ public class ReglesJeuFragment extends Fragment {
         titre.setLayoutParams(titreParams);
         container.addView(titre);
 
-        LinearLayout btnFr = creerBoutonLangue(getString(R.string.regles_audio_fr), "#2ECC9A");
+        LinearLayout btnFr = creerBoutonLangue(getString(R.string.regles_audio_fr), "#2E9E6E");
         btnFr.setOnClickListener(v -> {
             dialog.dismiss();
             lireRegles(Locale.FRENCH, REGLES_FR);
@@ -158,7 +158,7 @@ public class ReglesJeuFragment extends Fragment {
         btnFr.setLayoutParams(pFr);
         container.addView(btnFr);
 
-        LinearLayout btnEn = creerBoutonLangue(getString(R.string.regles_audio_en), "#58a6ff");
+        LinearLayout btnEn = creerBoutonLangue(getString(R.string.regles_audio_en), "#5B3FA8");
         btnEn.setOnClickListener(v -> {
             dialog.dismiss();
             lireRegles(Locale.ENGLISH, REGLES_EN);
@@ -183,13 +183,13 @@ public class ReglesJeuFragment extends Fragment {
         btn.setClickable(true);
         btn.setFocusable(true);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#252550"));
+        bg.setColor(Color.parseColor("#FFFBF2"));
         bg.setCornerRadius(dpToPx(14));
         bg.setStroke(dpToPx(2), Color.parseColor(couleur));
         btn.setBackground(bg);
         TextView tv = new TextView(requireContext());
         tv.setText(texte);
-        tv.setTextColor(Color.WHITE);
+        tv.setTextColor(Color.parseColor("#24244A"));
         tv.setTextSize(15f);
         tv.setTypeface(null, Typeface.BOLD);
         tv.setGravity(Gravity.CENTER);
@@ -230,13 +230,13 @@ public class ReglesJeuFragment extends Fragment {
             np.setMarginEnd(dpToPx(12));
             tvNum.setLayoutParams(np);
             tvNum.setText(etape[0]);
-            tvNum.setTextColor(Color.parseColor("#1a1a2e"));
+            tvNum.setTextColor(Color.parseColor("#FFFFFF"));
             tvNum.setTextSize(13f);
             tvNum.setTypeface(null, Typeface.BOLD);
             tvNum.setGravity(android.view.Gravity.CENTER);
             GradientDrawable c = new GradientDrawable();
             c.setShape(GradientDrawable.OVAL);
-            c.setColor(Color.parseColor("#F4A622"));
+            c.setColor(Color.parseColor("#1B7F7A"));
             tvNum.setBackground(c);
             ligne.addView(tvNum);
 
@@ -247,13 +247,13 @@ public class ReglesJeuFragment extends Fragment {
 
             TextView tvT = new TextView(requireContext());
             tvT.setText(etape[1]);
-            tvT.setTextColor(Color.WHITE);
+            tvT.setTextColor(Color.parseColor("#24244A"));
             tvT.setTextSize(14f);
             tvT.setTypeface(null, Typeface.BOLD);
 
             TextView tvD = new TextView(requireContext());
             tvD.setText(etape[2]);
-            tvD.setTextColor(Color.parseColor("#AAAAAA"));
+            tvD.setTextColor(Color.parseColor("#5A5A7A"));
             tvD.setTextSize(12f);
 
             col.addView(tvT);

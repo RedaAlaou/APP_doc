@@ -4,14 +4,24 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dm_screen">
 
-    <!-- Image détective plein écran en fond -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/ic_detective"
-        android:scaleType="fitXY"
+        android:alpha="0.3"
+        android:scaleType="centerCrop"
+        android:src="@drawable/avd_deco_flottante"
+        android:importantForAccessibility="no"/>
+
+    <!-- Mascotte détective animée -->
+    <ImageView
+        android:id="@+id/iv_mascotte"
+        android:layout_width="240dp"
+        android:layout_height="260dp"
+        android:layout_gravity="center"
+        android:src="@drawable/avd_detective"
         android:contentDescription="Détective"/>
 
     <!-- Overlay sombre -->
@@ -19,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="#88000000">
+        android:background="@android:color/transparent">
 
         <!-- Zone haute : nom + texte -->
         <LinearLayout
@@ -38,7 +48,7 @@
                 android:text="Bonjour !"
                 android:textSize="30sp"
                 android:textStyle="bold"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/dm_ink"
                 android:gravity="center"
                 android:layout_marginBottom="8dp"/>
 
@@ -49,7 +59,7 @@
                 android:text="Vous êtes prêt ?"
                 android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="#F4A622"
+                android:textColor="@color/dm_teal"
                 android:gravity="center"/>
 
         </LinearLayout>
@@ -76,7 +86,7 @@
                 android:textStyle="bold"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                app:backgroundTint="#F4A622"
+                app:backgroundTint="@color/dm_teal"
                 app:cornerRadius="30dp"/>
 
         </LinearLayout>

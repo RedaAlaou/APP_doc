@@ -60,6 +60,9 @@ public class PretQCMFragment extends Fragment {
 
         // Afficher le nom du joueur
         binding.tvNomJoueur.setText("Bonjour " + nomJoueur + " 👋");
+        com.example.docmystere.ui.common.Anim.demarrerAvd(binding.ivMascotte);
+        com.example.docmystere.ui.common.Anim.popIn(binding.ivMascotte, 100);
+        com.example.docmystere.ui.common.Anim.respirer(binding.btnCommencerQcm);
 
         // Bouton Commencer → lancer le QCM
         binding.btnCommencerQcm.setOnClickListener(v -> {

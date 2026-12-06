@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Historique / données de thèse : graphique en barres -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#125C58" android:pathData="M8,6 L40,6 Q46,6 46,12 L46,40 Q46,46 40,46 L8,46 Q2,46 2,40 L2,12 Q2,6 8,6 Z"/>
+    <path android:fillColor="#1B7F7A" android:pathData="M8,2 L40,2 Q46,2 46,8 L46,36 Q46,42 40,42 L8,42 Q2,42 2,36 L2,8 Q2,2 8,2 Z"/>
+    <path android:fillColor="#FFFBF2" android:pathData="M10,24 L16,24 L16,34 L10,34 Z M21,16 L27,16 L27,34 L21,34 Z M32,10 L38,10 L38,34 L32,34 Z"/>
+    <path android:fillColor="#F2B33D" android:pathData="M32,10 L38,10 L38,16 L32,16 Z"/>
+</vector>

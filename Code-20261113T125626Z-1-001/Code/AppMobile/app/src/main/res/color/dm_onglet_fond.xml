@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet sélectionné : plein bleu-vert ; sinon papier -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/dm_teal" android:state_checked="true"/>
+    <item android:color="@color/dm_paper"/>
+</selector>

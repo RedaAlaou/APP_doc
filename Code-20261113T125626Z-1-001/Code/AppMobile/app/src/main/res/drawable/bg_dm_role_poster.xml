@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte centrale de l'écran de rôle : la couleur du bord vient du rôle (tint dans le code) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/dm_paper"/>
+    <corners android:radius="32dp"/>
+    <stroke android:width="5dp" android:color="@color/dm_teal"/>
+</shape>

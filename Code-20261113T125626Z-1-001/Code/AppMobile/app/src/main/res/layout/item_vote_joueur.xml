@@ -3,35 +3,37 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
     android:gravity="center"
-    android:padding="12dp">
+    android:orientation="vertical"
+    android:padding="8dp">
 
     <FrameLayout
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:layout_marginBottom="6dp">
+        android:layout_width="84dp"
+        android:layout_height="84dp">
 
-        <!-- Avatar circulaire -->
         <ImageView
             android:id="@+id/iv_vote_avatar"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:src="@mipmap/ic_launcher"
-            android:background="@drawable/bg_avatar_circle"
-            android:scaleType="centerCrop"/>
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_dm_avatar"
+            android:padding="3dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"/>
 
-        <!-- Croix rouge (visible si sélectionné) -->
+        <!-- Cible rouge quand le joueur est sélectionné -->
         <TextView
             android:id="@+id/iv_vote_croix"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:text="✕"
-            android:textSize="14sp"
-            android:textColor="#FFFFFF"
-            android:gravity="center"
-            android:background="@color/danger"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_gravity="top|end"
+            android:background="@drawable/bg_dm_circle"
+            android:backgroundTint="@color/dm_coral"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/blanc"
+            android:textSize="15sp"
             android:visibility="gone"/>
     </FrameLayout>
 
@@ -39,9 +41,12 @@
         android:id="@+id/tv_vote_nom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-black"
+        android:gravity="center"
+        android:maxLines="1"
         android:text="joueur"
-        android:textSize="12sp"
-        android:textColor="#FFFFFF"
-        android:gravity="center"/>
-
+        android:textColor="@color/dm_ink"
+        android:textSize="14sp"/>
 </LinearLayout>

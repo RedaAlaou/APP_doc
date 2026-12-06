@@ -110,7 +110,7 @@ public class ChoixSpecialiteFragment extends Fragment {
                 ? getArguments().getString(ARG_BRANCHE_NOM, "") : "";
 
         // Titres de l'écran
-        binding.tvTitre.setText("Choisissez une spécialité");
+        binding.tvTitre.setText("Choisis un chapitre");
         binding.tvSousTitre.setText(brancheNom);
 
         // ViewModel scopé à l'Activity (partagé entre les fragments de configuration)
@@ -214,7 +214,7 @@ public class ChoixSpecialiteFragment extends Fragment {
             modeQCMEnAttente       = false; // ← AJOUT
         });
 
-        // binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
+        binding.btnRetour.setOnClickListener(v -> requireActivity().onBackPressed());
     }
 
     // -------------------------------------------------------

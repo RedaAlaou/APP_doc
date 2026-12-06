@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rayons de « soleil » derrière l'élément principal (tourne lentement, teinte = couleur du rôle) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="200" android:viewportHeight="200">
+    <path android:fillColor="#FFFFFF" android:pathData="M100,100 L249.3,85.3 L249.3,114.7 Z M100,100 L243.5,143.5 L232.3,170.7 Z M100,100 L216.0,195.2 L195.2,216.0 Z M100,100 L170.7,232.3 L143.5,243.5 Z M100,100 L114.7,249.3 L85.3,249.3 Z M100,100 L56.5,243.5 L29.3,232.3 Z M100,100 L4.8,216.0 L-16.0,195.2 Z M100,100 L-32.3,170.7 L-43.5,143.5 Z M100,100 L-49.3,114.7 L-49.3,85.3 Z M100,100 L-43.5,56.5 L-32.3,29.3 Z M100,100 L-16.0,4.8 L4.8,-16.0 Z M100,100 L29.3,-32.3 L56.5,-43.5 Z M100,100 L85.3,-49.3 L114.7,-49.3 Z M100,100 L143.5,-43.5 L170.7,-32.3 Z M100,100 L195.2,-16.0 L216.0,4.8 Z M100,100 L232.3,29.3 L243.5,56.5 Z"/>
+</vector>

@@ -75,8 +75,7 @@ public class RevelationFragment extends Fragment {
                 .get(JeuViewModel.class);
 
         // Message d'élimination affiché dans tous les cas
-        String messageElimination = "C'est " + nomElimine +
-                " qui a été éliminé.\nSon rôle était : " + role;
+        String messageElimination = nomElimine + " est éliminé.\nSon rôle : " + role;
 
         if (viewModel.estDocMystereElimine()) {
             // ===== DOC MYSTÈRE ÉLIMINÉ =====
@@ -238,6 +237,38 @@ public class RevelationFragment extends Fragment {
                 });
             }
         }
+
+        habiller(role);
+    }
+
+    /**
+     * Habillage visuel : coche ou croix animée (SVG), badge du rôle révélé,
+     * rayons colorés qui tournent, apparition en cascade.
+     */
+    private void habiller(String role) {
+        boolean bonVote = Role.DOC_MYSTERE.equals(role) || Role.MAUVAIS_DOC.equals(role);
+        int couleur = androidx.core.content.ContextCompat.getColor(requireContext(),
+                bonVote ? com.docmystere.R.color.role_bon : com.docmystere.R.color.role_mauvais);
+
+        com.example.docmystere.ui.common.Anim.jouerAvd(binding.ivResultat,
+                bonVote ? com.docmystere.R.drawable.avd_check : com.docmystere.R.drawable.avd_cross);
+        binding.tvTitreRevelation.setTextColor(couleur);
+        binding.ivRayons.setImageTintList(android.content.res.ColorStateList.valueOf(couleur));
+        com.example.docmystere.ui.common.Anim.tourner(binding.ivRayons, 45000);
+
+        int badge = Role.DOC_MYSTERE.equals(role) ? com.docmystere.R.drawable.ic_role_mystere
+                : Role.MAUVAIS_DOC.equals(role) ? com.docmystere.R.drawable.ic_role_mauvais
+                : com.docmystere.R.drawable.ic_role_bon;
+        binding.ivBadgeRole.setImageResource(badge);
+
+        com.example.docmystere.ui.common.Anim.popIn(binding.tvTitreRevelation, 250);
+        com.example.docmystere.ui.common.Anim.popIn(binding.layoutElimine, 400);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.tvMessage, 550);
+        com.example.docmystere.ui.common.Anim.slideUp(binding.btnContinuer, 650);
+        com.example.docmystere.ui.common.Anim.effetAppui(binding.btnContinuer);
+        if (!bonVote) binding.getRoot().postDelayed(() -> {
+            if (binding != null) com.example.docmystere.ui.common.Anim.secouer(binding.ivResultat);
+        }, 700);
     }
 
     @Override

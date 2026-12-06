@@ -1,207 +1,247 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fragment carte pathologie complète — même style sombre que les autres écrans -->
+<!-- Carte pathologie complète, façon « carte de jeu » : bandeau + panneaux beige -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll_carte"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0d0d1a">
+    android:background="@drawable/bg_dm_screen">
 
     <LinearLayout
+        android:id="@+id/ll_carte"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp">
 
-        <!-- Header : titre + bouton audio -->
+        <!-- En-tête : chapitre + audio -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="4dp">
+            android:orientation="horizontal">
 
-            <!-- Titre carte pathologie -->
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/tv_specialite_nom"
+                style="@style/DM.Text.Chip"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="🩺 Carte Pathologie"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="#F4A622"/>
+                android:background="@drawable/bg_dm_chip"
+                android:backgroundTint="@color/dm_teal"
+                android:maxWidth="240dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"/>
 
-            <!-- Bouton lecteur audio en haut à droite -->
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"/>
+
             <ImageButton
                 android:id="@+id/btn_audio"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_dm_circle"
+                android:contentDescription="Lecture vocale"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_audio"
-                android:background="@drawable/bg_role_card"
-                android:padding="10dp"
-                android:contentDescription="Lecture vocale"/>
-
+                app:tint="@color/blanc"/>
         </LinearLayout>
 
-        <!-- Spécialité -->
-        <TextView
-            android:id="@+id/tv_specialite_nom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:textColor="#AAAAAA"
-            android:layout_marginBottom="20dp"/>
-
-        <!-- Nom de la pathologie -->
-        <TextView
-            android:id="@+id/tv_nom"
+        <!-- Bandeau titre + mascotte -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginTop="14dp">
 
-        <!-- Catégorie + Appareil côte à côte -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
-
-            <!-- Catégorie -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/layout_bandeau"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_dm_banner"
                 android:orientation="vertical"
-                android:background="@drawable/bg_role_card"
-                android:padding="12dp"
-                android:layout_marginEnd="6dp">
+                android:paddingStart="20dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="112dp"
+                android:paddingBottom="21dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Catégorie"
-                    android:textSize="10sp"
-                    android:textColor="#AAAAAA"
-                    android:textAllCaps="true"
-                    android:layout_marginBottom="4dp"/>
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Le diagnostic était…"
+                    android:textColor="#D9FFFBF2"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/tv_nom"
+                    style="@style/DM.Text.Banner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="28sp"/>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/iv_mascotte"
+                android:layout_width="104dp"
+                android:layout_height="118dp"
+                android:layout_gravity="end|bottom"
+                android:src="@drawable/avd_detective"
+                android:importantForAccessibility="no"/>
+        </FrameLayout>
+
+        <!-- Catégorie + Appareil -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/layout_categorie"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dm_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="15dp">
+
+                <TextView
+                    style="@style/DM.Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CATÉGORIE"
+                    android:textSize="11sp"/>
 
                 <TextView
                     android:id="@+id/tv_categorie"
+                    style="@style/DM.Text.Heading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="13sp"
-                    android:textColor="#F4A622"/>
+                    android:textSize="15sp"/>
             </LinearLayout>
 
-            <!-- Appareil -->
             <LinearLayout
+                android:id="@+id/layout_appareil"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_dm_card"
                 android:orientation="vertical"
-                android:background="@drawable/bg_role_card"
-                android:padding="12dp"
-                android:layout_marginStart="6dp">
+                android:paddingHorizontal="14dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="15dp">
 
                 <TextView
+                    style="@style/DM.Text.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Appareil"
-                    android:textSize="10sp"
-                    android:textColor="#AAAAAA"
-                    android:textAllCaps="true"
-                    android:layout_marginBottom="4dp"/>
+                    android:text="APPAREIL"
+                    android:textSize="11sp"/>
 
                 <TextView
                     android:id="@+id/tv_appareil"
+                    style="@style/DM.Text.Heading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="13sp"
-                    android:textColor="#F4A622"/>
+                    android:textSize="15sp"/>
             </LinearLayout>
         </LinearLayout>
 
         <!-- Sections détaillées -->
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_localisation"/>
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_fonction"/>
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_contexte"/>
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_definition"/>
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_signes"/>
-        <include layout="@layout/item_carte_section"
-            android:id="@+id/section_pieges"/>
+        <include
+            android:id="@+id/section_definition"
+            layout="@layout/item_carte_section"/>
+        <include
+            android:id="@+id/section_signes"
+            layout="@layout/item_carte_section"/>
+        <include
+            android:id="@+id/section_localisation"
+            layout="@layout/item_carte_section"/>
+        <include
+            android:id="@+id/section_fonction"
+            layout="@layout/item_carte_section"/>
+        <include
+            android:id="@+id/section_contexte"
+            layout="@layout/item_carte_section"/>
+        <include
+            android:id="@+id/section_pieges"
+            layout="@layout/item_carte_section"/>
 
-        <!-- Résumé -->
+        <!-- Résumé : à retenir -->
         <LinearLayout
+            android:id="@+id/layout_resume"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_dm_banner"
+            android:backgroundTint="@color/dm_mustard"
             android:orientation="vertical"
-            android:background="@drawable/bg_role_card"
-            android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:paddingHorizontal="18dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="19dp">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
+                android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="8dp"
                     android:src="@drawable/ic_resume"
-                    android:layout_marginEnd="8dp"/>
+                    app:tint="@color/dm_ink"
+                    android:importantForAccessibility="no"/>
 
                 <TextView
+                    style="@style/DM.Text.Chip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="RÉSUMÉ"
-                    android:textSize="14sp"
-                    android:textColor="#F4A622"
-                    android:textAllCaps="true"
-                    android:textStyle="bold"/>
-
+                    android:text="À retenir"
+                    android:textColor="@color/dm_ink"/>
             </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#F4A622"
-                android:alpha="0.3"
-                android:layout_marginBottom="10dp"/>
 
             <TextView
                 android:id="@+id/tv_resume"
+                style="@style/DM.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:textColor="#DDDDDD"
-                android:lineSpacingMultiplier="1.5"/>
-
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-black"
+                android:textSize="16sp"/>
         </LinearLayout>
 
-        <!-- Bouton Nouvelle Partie -->
+        <!-- Actions -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_nouvelle_partie"
+            style="@style/DM.Button"
             android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:text="Nouvelle Partie"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textAllCaps="false"
-            android:textColor="#1a1a2e"
-            app:backgroundTint="#F4A622"
-            app:cornerRadius="30dp"
-            android:layout_marginBottom="24dp"/>
+            android:layout_height="62dp"
+            android:layout_marginTop="22dp"
+            android:text="Nouvelle manche · mêmes joueurs"
+            app:icon="@drawable/ic_dm_replay"/>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_accueil"
+            style="@style/DM.Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="10dp"
+            android:text="Retour à l'accueil"
+            app:icon="@drawable/ic_dm_home"/>
     </LinearLayout>
 </ScrollView>

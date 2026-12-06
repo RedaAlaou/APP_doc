@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="5dp">
+        <shape><solid android:color="@color/dm_teal_dark"/><corners android:radius="26dp"/></shape>
+    </item>
+    <item android:bottom="5dp">
+        <shape>
+            <solid android:color="@color/dm_teal_light"/>
+            <corners android:radius="26dp"/>
+            <stroke android:width="3dp" android:color="@color/dm_teal"/>
+        </shape>
+    </item>
+</layer-list>

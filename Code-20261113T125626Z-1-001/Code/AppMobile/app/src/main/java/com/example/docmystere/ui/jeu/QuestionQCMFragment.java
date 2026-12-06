@@ -336,8 +336,8 @@ public class QuestionQCMFragment extends Fragment {
             afficherFeedback(
                     correct ? getString(R.string.qcm_feedback_zero_correct)
                             : getString(R.string.qcm_feedback_zero_incorrect),
-                    correct ? Color.parseColor("#2ECC9A")
-                            : Color.parseColor("#E74C3C"));
+                    correct ? Color.parseColor("#2E9E6E")
+                            : Color.parseColor("#E0574A"));
 
             qcmViewModel.ajouterScoreDepuisBareme(
                     0, 0, mauvaisesSelectionnees, true, aucuneSelectionnee);
@@ -371,15 +371,15 @@ public class QuestionQCMFragment extends Fragment {
 
             if (bonnesManquees == 0 && mauvaisesSelectionnees == 0) {
                 phrase  = getString(R.string.qcm_feedback_toutes_trouvees);
-                couleur = Color.parseColor("#2ECC9A");
+                couleur = Color.parseColor("#2E9E6E");
             } else if (mauvaisesSelectionnees == 0) {
                 phrase  = getString(R.string.qcm_feedback_partiel,
                         bonnesSelectionnees, nbBonnesAttendue);
-                couleur = Color.parseColor("#F4A622");
+                couleur = Color.parseColor("#E09A1F");
             } else {
                 phrase  = getString(R.string.qcm_feedback_avec_erreurs,
                         bonnesSelectionnees, nbBonnesAttendue, mauvaisesSelectionnees);
-                couleur = Color.parseColor("#E74C3C");
+                couleur = Color.parseColor("#E0574A");
             }
             afficherFeedback(phrase, couleur);
 
@@ -402,40 +402,40 @@ public class QuestionQCMFragment extends Fragment {
 
         switch (etat) {
             case SELECTIONNE:
-                bgItem      = Color.parseColor("#1a2a4a");
-                bgLettre    = Color.parseColor("#3498DB");
+                bgItem      = Color.parseColor("#E3F1EF");
+                bgLettre    = Color.parseColor("#1B7F7A");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#3498DB");
+                borderColor = Color.parseColor("#1B7F7A");
                 break;
             case CORRECT:
-                bgItem      = Color.parseColor("#1a3a2a");
-                bgLettre    = Color.parseColor("#2ECC9A");
+                bgItem      = Color.parseColor("#E2F4EA");
+                bgLettre    = Color.parseColor("#2E9E6E");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#2ECC9A");
+                borderColor = Color.parseColor("#2E9E6E");
                 symbole     = "✓";
                 showEtat    = true;
                 break;
             case CORRECT_MANQUE:
-                bgItem      = Color.parseColor("#3a2a10");
-                bgLettre    = Color.parseColor("#E67E22");
+                bgItem      = Color.parseColor("#FDF0D5");
+                bgLettre    = Color.parseColor("#E09A1F");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#E67E22");
+                borderColor = Color.parseColor("#E09A1F");
                 symbole     = "✓";
                 showEtat    = true;
                 break;
             case MAUVAIS:
-                bgItem      = Color.parseColor("#3a1a1a");
-                bgLettre    = Color.parseColor("#E74C3C");
+                bgItem      = Color.parseColor("#FBE4E1");
+                bgLettre    = Color.parseColor("#E0574A");
                 txtLettre   = Color.WHITE;
-                borderColor = Color.parseColor("#E74C3C");
+                borderColor = Color.parseColor("#E0574A");
                 symbole     = "✗";
                 showEtat    = true;
                 break;
             default:
-                bgItem      = Color.parseColor("#1a1a2e");
-                bgLettre    = Color.parseColor("#2a2a4a");
-                txtLettre   = Color.parseColor("#F4A622");
-                borderColor = Color.parseColor("#F4A622");
+                bgItem      = Color.parseColor("#FFFBF2");
+                bgLettre    = Color.parseColor("#EFE3C6");
+                txtLettre   = Color.parseColor("#1B7F7A");
+                borderColor = Color.parseColor("#DCCAA2");
                 break;
         }
 
@@ -455,8 +455,8 @@ public class QuestionQCMFragment extends Fragment {
         aucuneBinding.tvEtat.setText(symbole);
         aucuneBinding.tvEtat.setTextColor(
                 etat == ChoixReponseAdapter.Etat.MAUVAIS
-                        ? Color.parseColor("#E74C3C")
-                        : Color.parseColor("#2ECC9A"));
+                        ? Color.parseColor("#E0574A")
+                        : Color.parseColor("#2E9E6E"));
     }
 
     private void afficherFeedback(String texte, int couleur) {
@@ -480,7 +480,7 @@ public class QuestionQCMFragment extends Fragment {
                 if (binding == null) return;
                 int s = (int) (millisUntilFinished / 1000);
                 binding.tvTimer.setText(getString(R.string.qcm_timer, s));
-                binding.tvTimer.setTextColor(s <= 5 ? Color.RED : Color.parseColor("#E74C3C"));
+                binding.tvTimer.setTextColor(s <= 5 ? Color.RED : Color.parseColor("#E0574A"));
             }
 
             @Override
@@ -506,7 +506,7 @@ public class QuestionQCMFragment extends Fragment {
                         aucuneBinding.getRoot().setAlpha(0.3f);
                     }
                     afficherFeedback(getString(R.string.qcm_feedback_incorrect),
-                            Color.parseColor("#E74C3C"));
+                            Color.parseColor("#E0574A"));
                     qcmViewModel.ajouterScoreDepuisBareme(
                             nbBonnesAttendue, 0, 0, modeZeroReponse, false);
                     binding.btnSuivant.setEnabled(true);

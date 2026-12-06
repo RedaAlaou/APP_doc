@@ -23,6 +23,8 @@ import com.example.docmystere.data.local.entity.ChoixReponseEntity;
 import com.example.docmystere.data.local.entity.DifferentielEntity;
 import com.example.docmystere.data.local.entity.QuestionEntity;
 import com.example.docmystere.data.local.entity.SpecialiteEntity;
+import com.example.docmystere.data.local.entity.PartieHistoriqueEntity;
+import com.example.docmystere.data.local.dao.PartieHistoriqueDao;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -36,9 +38,10 @@ import java.util.concurrent.Executors;
                 ChoixReponseEntity.class,
                 AvatarEntity.class,
                 DifferentielEntity.class,
-                BaremeEntity.class       // ✅ ajouté
+                BaremeEntity.class,      // ✅ ajouté
+                PartieHistoriqueEntity.class // v7 : historique des parties (thèse)
         },
-        version = 6,                     // ✅ 4→5→6
+        version = 7,                     // ✅ 4→5→6→7
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -50,6 +53,7 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract AvatarDao       avatarDao();
     public abstract DifferentielDao differentielDao();
     public abstract BaremeDao       baremeDao();  // ✅ ajouté
+    public abstract PartieHistoriqueDao partieHistoriqueDao();
 
     public static final ExecutorService dbExecutor =
             Executors.newFixedThreadPool(6);
@@ -113,6 +117,31 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    // v6 → v7 : historique des parties pour les tests de thèse.
+    // Migration explicite : les données déjà enregistrées ne sont jamais effacées.
+    static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `partie_historique` (" +
+                            "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                            "`sessionId` INTEGER NOT NULL, " +
+                            "`numeroManche` INTEGER NOT NULL, " +
+                            "`dateDebut` INTEGER NOT NULL, " +
+                            "`dureeSecondes` INTEGER NOT NULL, " +
+                            "`chapitre` TEXT, " +
+                            "`diagnostic` TEXT, " +
+                            "`mode` TEXT, " +
+                            "`nbJoueurs` INTEGER NOT NULL, " +
+                            "`joueurs` TEXT, " +
+                            "`scores` TEXT, " +
+                            "`gagnant` TEXT, " +
+                            "`campGagnant` TEXT, " +
+                            "`anonymise` INTEGER NOT NULL)"
+            );
+        }
+    };
+
     public static AppDatabase getInstance(Context context) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
@@ -127,7 +156,8 @@ public abstract class AppDatabase extends RoomDatabase {
                                     MIGRATION_2_3,
                                     MIGRATION_3_4,
                                     MIGRATION_4_5, // ✅
-                                    MIGRATION_5_6  // ✅
+                                    MIGRATION_5_6, // ✅
+                                    MIGRATION_6_7
                             )
                             .build();
                 }

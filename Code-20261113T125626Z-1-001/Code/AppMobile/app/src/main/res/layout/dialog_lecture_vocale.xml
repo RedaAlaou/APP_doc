@@ -1,105 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dialog choix langue lecture vocale — style sombre assorti à l'interface -->
+<!-- Choix de la langue pour la lecture vocale de la carte -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    android:layout_width="300dp"
     android:layout_height="wrap_content"
-    android:layout_margin="50dp"
+    android:background="@drawable/bg_dm_sheet"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:background="@drawable/bg_dialog_sombre"
-    android:padding="20dp"
-    android:layout_gravity="center_vertical"
-    android:layout_marginHorizontal="32dp">
+    android:padding="22dp">
 
-    <!-- Icône audio + titre -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginBottom="8dp">
+    <ImageView
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_dm_circle"
+        android:padding="12dp"
+        android:src="@drawable/ic_audio"
+        app:tint="@color/blanc"
+        android:importantForAccessibility="no"/>
 
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/ic_audio"
-            android:layout_marginEnd="8dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Lecture vocale"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#F4A622"/>
-
-    </LinearLayout>
-
-    <!-- Séparateur doré -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#F4A622"
-        android:alpha="0.3"
-        android:layout_marginBottom="12dp"/>
-
-    <!-- Sous-titre -->
     <TextView
-        android:layout_width="match_parent"
+        style="@style/DM.Text.Title"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Choisissez la langue de lecture"
-        android:textSize="13sp"
-        android:textColor="#AAAAAA"
-        android:gravity="center"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginTop="10dp"
+        android:text="Lecture vocale"
+        android:textSize="22sp"/>
 
-    <!-- Bouton Français — outline par défaut -->
+    <TextView
+        style="@style/DM.Text.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Dans quelle langue ?"/>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_langue_fr"
+        style="@style/DM.Button"
         android:layout_width="match_parent"
-        android:layout_height="46dp"
-        android:text="🇫🇷  Français"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:textColor="#F4A622"
-        app:backgroundTint="#0d0d1a"
-        app:strokeColor="#F4A622"
-        app:strokeWidth="1.5dp"
-        app:cornerRadius="14dp"
-        android:layout_marginBottom="8dp"/>
+        android:layout_height="56dp"
+        android:minHeight="56dp"
+        android:text="🇫🇷  Français"/>
 
-    <!-- Bouton Anglais — outline par défaut -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_langue_en"
+        style="@style/DM.Button.Mustard"
         android:layout_width="match_parent"
-        android:layout_height="46dp"
-        android:text="🇬🇧  Anglais"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:textColor="#F4A622"
-        app:backgroundTint="#0d0d1a"
-        app:strokeColor="#F4A622"
-        app:strokeWidth="1.5dp"
-        app:cornerRadius="14dp"
-        android:layout_marginBottom="12dp"/>
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:minHeight="56dp"
+        android:text="🇬🇧  English"/>
 
-    <!-- Bouton Annuler -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_annuler_audio"
-        android:layout_width="match_parent"
-        android:layout_height="46dp"
-        android:text="Annuler"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:textColor="#F4A622"
-        app:backgroundTint="#0d0d1a"
-        app:strokeColor="#F4A622"
-        app:strokeWidth="1.5dp"
-        app:cornerRadius="14dp"
-        android:layout_marginBottom="12dp"/>
-
+        style="@style/DM.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Annuler"/>
 </LinearLayout>

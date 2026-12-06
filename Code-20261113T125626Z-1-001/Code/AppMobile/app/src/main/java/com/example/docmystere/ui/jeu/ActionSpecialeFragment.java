@@ -9,7 +9,11 @@ import android.view.inputmethod.InputMethodManager;
 import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+
+import com.docmystere.R;
+import com.example.docmystere.ui.common.Anim;
 
 import com.docmystere.databinding.FragmentActionSpecialeBinding;
 import com.example.docmystere.model.CartePathologie;
@@ -57,8 +61,13 @@ public class ActionSpecialeFragment extends Fragment {
 
         // Titre avec le nom du joueur
         binding.tvTitreDevinette.setText(
-                "Dernière chance " + nom + " !\nDevinez le diagnostic..."
+                "Dernière chance, " + nom + " !\nQuel est le diagnostic ?"
         );
+        Anim.demarrerAvd(binding.ivMystere);
+        Anim.popIn(binding.ivMystere, 0);
+        Anim.slideUp(binding.tvTitreDevinette, 120);
+        Anim.slideUp(binding.layoutSaisie, 220);
+        Anim.effetAppui(binding.btnAller, binding.btnContinuerResultat);
 
         binding.btnAller.setOnClickListener(v -> validerReponse());
 
@@ -195,36 +204,38 @@ public class ActionSpecialeFragment extends Fragment {
      * Affiche l'icône et le message de résultat.
      */
     private void afficherResultat(boolean correct, String bonneReponse) {
+        binding.ivMystere.setVisibility(View.GONE);
+        int couleur = ContextCompat.getColor(requireContext(),
+                correct ? R.color.role_bon_dark : R.color.role_mauvais_dark);
+        binding.getRoot().setBackgroundColor(ContextCompat.getColor(requireContext(),
+                correct ? R.color.role_bon_light : R.color.role_mauvais_light));
+        binding.tvResultatTitre.setTextColor(couleur);
+        Anim.jouerAvd(binding.ivResultat, correct ? R.drawable.avd_check : R.drawable.avd_cross);
         if (correct) {
-            // Bonne réponse — icône verte
-            binding.tvIconeResultat.setText("✓");
-            binding.tvIconeResultat.setTextColor(
-                    android.graphics.Color.parseColor("#2ECC71")
-            );
-            binding.tvResultatTitre.setText("Bravo ! Vous avez trouvé !");
+            binding.tvResultatTitre.setText("Bravo, trouvé !");
             binding.tvBonneReponse.setText("Le diagnostic était : " + bonneReponse);
         } else {
-            // Mauvaise réponse — icône rouge
-            binding.tvIconeResultat.setText("✗");
-            binding.tvIconeResultat.setTextColor(
-                    android.graphics.Color.parseColor("#E74C3C")
-            );
-            binding.tvResultatTitre.setText("Raté ! Mauvais diagnostic !");
+            binding.tvResultatTitre.setText("Raté !");
             binding.tvBonneReponse.setText(
                     "Le bon diagnostic sera révélé à la fin de la partie."
             );
+            Anim.secouer(binding.ivResultat);
         }
+        Anim.slideUp(binding.tvResultatTitre, 150);
+        Anim.slideUp(binding.tvBonneReponse, 250);
+        Anim.slideUp(binding.btnContinuerResultat, 400);
     }
 
     /** Affiche les noms des gagnants */
     private void afficherGagnants(String texte) {
         binding.tvGagnants.setVisibility(View.VISIBLE);
         binding.tvGagnants.setText(texte);
+        Anim.popIn(binding.tvGagnants, 320);
     }
 
     /** Affiche les Bons Médecins comme gagnants */
     private void afficherGagnantsBosMedecins() {
-        StringBuilder gagnants = new StringBuilder("🏆 Gagnants — Les Bons Médecins :\n");
+        StringBuilder gagnants = new StringBuilder("🏆 Les Bons Docteurs gagnent :\n");
         for (Joueur j : PartieEnCours.getInstance().getJoueurs()) {
             if (j.isMedecin()) {
                 gagnants.append("• ").append(j.getNom()).append("\n");
